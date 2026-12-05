@@ -8,10 +8,17 @@ export const practiceApi = baseApi.injectEndpoints({
         `/practices/feed?page=${page}&limit=${limit}`,
       providesTags: ["Feed"],
     }),
+
+    getPracticeById: b.query({
+      query: (id) => `/practices/${id}`,
+      providesTags: (result, error, id) => [{ type: "Practice", id }],
+    }),
+
     getMyPractices: b.query({
       query: () => "/practices/mine",
       providesTags: ["MyPractices"],
     }),
+
     submitPractice: b.mutation({
       query: (formData) => ({
         url: "/practices",
@@ -20,6 +27,7 @@ export const practiceApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["MyPractices", "AdminPractices"],
     }),
+
     adoptPractice: b.mutation({
       query: ({ id, ...body }) => ({
         url: `/practices/${id}/adopt`,
@@ -30,8 +38,10 @@ export const practiceApi = baseApi.injectEndpoints({
     }),
   }),
 });
+
 export const {
   useGetFeedQuery,
+  useGetPracticeByIdQuery,
   useGetMyPracticesQuery,
   useSubmitPracticeMutation,
   useAdoptPracticeMutation,
