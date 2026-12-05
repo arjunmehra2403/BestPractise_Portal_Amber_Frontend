@@ -4,7 +4,8 @@ import { baseApi } from "./baseApi";
 export const practiceApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
     getFeed: b.query({
-      query: (page = 1) => `/practices/feed?page=${page}`,
+      query: ({ page = 1, limit = 10 } = {}) =>
+        `/practices/feed?page=${page}&limit=${limit}`,
       providesTags: ["Feed"],
     }),
     getMyPractices: b.query({

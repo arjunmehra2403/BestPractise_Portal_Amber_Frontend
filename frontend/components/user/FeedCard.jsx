@@ -85,12 +85,16 @@ export default function FeedCard({ practice }) {
             ) : (
               <button
                 type="button"
-                className="btn group whitespace-nowrap shrink-0"
                 onClick={() => setOpen(true)}
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-600/20 bg-gradient-to-r from-emerald-600 to-teal-600 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition-all duration-200 ease-out  hover:-translate-y-0.5  hover:from-emerald-700 hover:to-teal-700  hover:shadow-md hover:shadow-emerald-600/25  active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500  focus-visible:ring-offset-2 "
               >
-                <PlusCircle className="h-4 w-4 transition-transform duration-200 group-hover:scale-105" />
-                <span>Accept &amp; Implement</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <PlusCircle className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:rotate-90" />
+
+                <span className="whitespace-nowrap">
+                  Accept &amp; Implement
+                </span>
+
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-80 transition-transform duration-200 group-hover:translate-x-1" />
               </button>
             )}
           </div>
