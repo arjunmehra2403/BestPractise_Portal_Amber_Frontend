@@ -73,7 +73,68 @@ export default function LoginPage() {
         @keyframes bp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
         @keyframes bp-drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(22px,-18px) scale(1.08); } }
         @keyframes bp-spin { to { transform: rotate(360deg); } }
-        @keyframes bp-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        @keyframes bp-line {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bp-step {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes bp-step-glow {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  50% {
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.12);
+  }
+}
+
+.bp-step {
+  opacity: 0;
+  animation: bp-step 0.65s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.bp-step-1 {
+  animation-delay: 0.4s;
+}
+
+.bp-step-2 {
+  animation-delay: 1.4s;
+}
+
+.bp-step-3 {
+  animation-delay: 2.4s;
+}
+
+.bp-step-card {
+  animation: bp-step-glow 3.5s ease-in-out 3.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-step {
+    opacity: 1;
+    animation: none;
+  }
+
+  .bp-step-card {
+    animation: none;
+  }
+}
         @keyframes bp-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
         .bp-up { animation: bp-up .6s cubic-bezier(.2,.8,.2,1) both; }
         .bp-float { animation: bp-float 6s ease-in-out infinite; }
@@ -150,22 +211,38 @@ export default function LoginPage() {
           </div>
 
           <div className="relative mt-10 grid max-w-xl gap-5">
-            <div className="bp-line absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-emerald-400 to-amber-300" />
+            {/* Animated connecting line */}
+            <div
+              className="bp-line absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-emerald-400 via-emerald-500 to-amber-300"
+              style={{
+                transformOrigin: "top",
+                animationDelay: "0.8s",
+              }}
+            />
+
             {STEPS.map((s, i) => (
               <div
                 key={s.no}
-                className="bp-up relative flex gap-4"
-                style={{ animationDelay: `${0.4 + i * 0.15}s` }}
+                className={`bp-step bp-step-${i + 1} relative flex gap-4`}
               >
-                <span
-                  className="bp-pulse z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-600 text-sm font-bold text-white"
-                  style={{ animationDelay: `${i * 0.5}s` }}
-                >
+                {/* Step number */}
+                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-emerald-500 bg-emerald-600 text-sm font-bold text-white shadow-md shadow-emerald-500/20">
                   {s.no}
                 </span>
-                <div className="rounded-2xl border border-slate-100 bg-white/90 px-4 py-3 shadow-sm">
-                  <p className="font-semibold text-slate-900">{s.title}</p>
-                  <p className="text-sm text-slate-600">{s.text}</p>
+
+                {/* Step content */}
+                <div className="bp-step-card flex-1 rounded-2xl border border-slate-100 bg-white/95 px-4 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
+                  <div className="flex items-center justify-between">
+                    <p className="font-semibold text-slate-900">{s.title}</p>
+
+                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                      Step {s.no}
+                    </span>
+                  </div>
+
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    {s.text}
+                  </p>
                 </div>
               </div>
             ))}
