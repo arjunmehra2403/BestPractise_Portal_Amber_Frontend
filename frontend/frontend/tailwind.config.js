@@ -1,0 +1,1 @@
+module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx}'],theme:{extend:{fontFamily:{sans:['var(--font-inter)','system-ui']},keyframes:{up:{from:{opacity:0,transform:'translateY(12px)'},to:{opacity:1,transform:'none'}}},animation:{up:'up .45s ease both'}}},plugins:[]}
