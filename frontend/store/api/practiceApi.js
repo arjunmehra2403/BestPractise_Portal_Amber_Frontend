@@ -1,18 +1,37 @@
-import { baseApi } from './baseApi';
+import { baseApi } from "./baseApi";
 
 // User side endpoints
 export const practiceApi = baseApi.injectEndpoints({
-  endpoints: b => ({
-    getFeed: b.query({ query: (page = 1) => `/practices/feed?page=${page}`, providesTags: ['Feed'] }),
-    getMyPractices: b.query({ query: () => '/practices/mine', providesTags: ['MyPractices'] }),
+  endpoints: (b) => ({
+    getFeed: b.query({
+      query: (page = 1) => `/practices/feed?page=${page}`,
+      providesTags: ["Feed"],
+    }),
+    getMyPractices: b.query({
+      query: () => "/practices/mine",
+      providesTags: ["MyPractices"],
+    }),
     submitPractice: b.mutation({
-      query: formData => ({ url: '/practices', method: 'POST', body: formData }),
-      invalidatesTags: ['MyPractices', 'AdminPractices'],
+      query: (formData) => ({
+        url: "/practices",
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: ["MyPractices", "AdminPractices"],
     }),
     adoptPractice: b.mutation({
-      query: ({ id, ...body }) => ({ url: `/practices/${id}/adopt`, method: 'POST', body }),
-      invalidatesTags: ['Feed', 'Audit'],
+      query: ({ id, ...body }) => ({
+        url: `/practices/${id}/adopt`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["Feed", "Practice", "Adoptions", "Audit"],
     }),
   }),
 });
-export const { useGetFeedQuery, useGetMyPracticesQuery, useSubmitPracticeMutation, useAdoptPracticeMutation } = practiceApi;
+export const {
+  useGetFeedQuery,
+  useGetMyPracticesQuery,
+  useSubmitPracticeMutation,
+  useAdoptPracticeMutation,
+} = practiceApi;
