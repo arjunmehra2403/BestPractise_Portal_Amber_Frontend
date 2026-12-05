@@ -5,8 +5,10 @@ const ITEMS = [
   { href: '/admin/practices', label: 'Review Practices', icon: 'review' },
   { href: '/admin/adoptions', label: 'Adoptions', icon: 'adoptions' },
   { href: '/admin/users', label: 'User Management', icon: 'users' },
-  { href: '/admin/history', label: 'Activity History', icon: 'history' },
+  { href: '/admin/bp-history', label: 'BP History', icon: 'bpHistory' },
+  { href: '/admin/history', label: 'User Activity Logs', icon: 'history' },
 ];
+
 export default function AdminSidebar(props) {
   return <Sidebar title="Admin Panel" items={ITEMS} {...props} />;
 }

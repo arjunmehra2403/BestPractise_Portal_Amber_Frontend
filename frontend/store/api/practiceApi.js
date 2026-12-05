@@ -36,6 +36,21 @@ export const practiceApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["Feed", "Practice", "Adoptions", "Audit"],
     }),
+
+    getAdminHistory: b.query({
+      query: ({ user, practice, eventType, page = 1, limit = 20 } = {}) => ({
+        url: "/admin/history",
+        method: "GET",
+        params: {
+          ...(user && { user }),
+          ...(practice && { practice }),
+          ...(eventType && { eventType }),
+          page,
+          limit,
+        },
+      }),
+      providesTags: ["Audit"],
+    }),
   }),
 });
 
@@ -45,4 +60,5 @@ export const {
   useGetMyPracticesQuery,
   useSubmitPracticeMutation,
   useAdoptPracticeMutation,
+  useGetAdminHistoryQuery,
 } = practiceApi;

@@ -46,7 +46,7 @@
 
 
 
-// FOR PRODUCTION
+// // FOR PRODUCTION
 
 
 const raw = process.env.NEXT_PUBLIC_API_URL || '';
@@ -56,6 +56,7 @@ const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.
 module.exports = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // /api/... ki saari requests Vercel se Render backend par jayengi
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${process.env.BACKEND_URL}/api/:path*` }];
   },
