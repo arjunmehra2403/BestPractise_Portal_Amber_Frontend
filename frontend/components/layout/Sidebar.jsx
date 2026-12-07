@@ -34,12 +34,12 @@ const Icon = ({ name, className = "h-5 w-5" }) => (
   </svg>
 );
 
-// Generic sidebar: items = [{ href, label, icon }]  (icon = key of ICONS)
+// Generic sidebar: items = [{ href, label, icon, badge }]
 export default function Sidebar({ title, items, open, onClose }) {
   const path = usePathname();
   // exact match for dashboard root, prefix match for the rest
   const isActive = (href) =>
-    items[0].href === href ? path === href : path.startsWith(href);
+    items[0]?.href === href ? path === href : path.startsWith(href);
 
   // Mobile drawer: Esc se band + background scroll lock
   useEffect(() => {
@@ -56,11 +56,34 @@ export default function Sidebar({ title, items, open, onClose }) {
   return (
     <>
       <style>{`
-        @keyframes sb-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-        @keyframes sb-fade { from { opacity: 0; } to { opacity: 1; } }
-        .sb-in { animation: sb-in .45s cubic-bezier(.2,.8,.2,1) both; }
-        .sb-fade { animation: sb-fade .25s ease both; }
-        @media (prefers-reduced-motion: reduce) { .sb-in, .sb-fade { animation: none; } }
+        @keyframes sb-in {
+          from { opacity: 0; transform: translateX(-10px); }
+          to { opacity: 1; transform: none; }
+        }
+        @keyframes sb-fade {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes sb-shine {
+          0%, 55% { transform: translateX(-140%) skewX(-20deg); }
+          100% { transform: translateX(240%) skewX(-20deg); }
+        }
+        .sb-in {
+          animation: sb-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .sb-fade {
+          animation: sb-fade 0.25s ease both;
+        }
+        .sb-counter-shine {
+          animation: sb-shine 3.6s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .sb-in,
+          .sb-fade,
+          .sb-counter-shine {
+            animation: none !important;
+          }
+        }
       `}</style>
 
       {/* Mobile overlay */}
@@ -72,10 +95,12 @@ export default function Sidebar({ title, items, open, onClose }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-out lg:w-64 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-out lg:w-64 lg:translate-x-0 lg:shadow-none ${
+          open ? "translate-x-0" : "-translate-x-full"
+        }`}
         aria-label="Sidebar"
       >
-        {/* soft brand glow */}
+        {/* Soft brand glow */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-emerald-50 to-transparent" />
 
         {/* Header: logo + brand */}
@@ -95,6 +120,7 @@ export default function Sidebar({ title, items, open, onClose }) {
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close menu"
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 lg:hidden"
@@ -125,8 +151,11 @@ export default function Sidebar({ title, items, open, onClose }) {
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Menu
           </p>
+
           {items.map((item, i) => {
             const active = isActive(item.href);
+            const hasBadge = Number(item.badge) > 0;
+
             return (
               <Link
                 key={item.href}
@@ -134,30 +163,82 @@ export default function Sidebar({ title, items, open, onClose }) {
                 onClick={onClose}
                 aria-current={active ? "page" : undefined}
                 style={{ animationDelay: `${0.05 + i * 0.06}s` }}
-                className={`sb-in group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${active ? "bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 shadow-sm ring-1 ring-emerald-100" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}`}
+                className={`sb-in group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+                  active
+                    ? "bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-800 shadow-sm ring-1 ring-emerald-100"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                }`}
               >
                 {active && (
-                  <span className="absolute -left-3 top-2 bottom-2 w-1 rounded-r-full bg-gradient-to-b from-emerald-500 to-teal-400" />
+                  <span className="absolute -left-3 bottom-2 top-2 w-1 rounded-r-full bg-gradient-to-b from-emerald-500 to-teal-400" />
                 )}
+
                 <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-all ${active ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/30" : "bg-slate-100 text-slate-500 group-hover:bg-emerald-50 group-hover:text-emerald-600"}`}
+                  className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-all ${
+                    active
+                      ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/30"
+                      : "bg-slate-100 text-slate-500 group-hover:bg-emerald-50 group-hover:text-emerald-600"
+                  }`}
                 >
                   <Icon name={item.icon} />
                 </span>
+
                 <span className="min-w-0 flex-1 whitespace-normal break-words leading-tight">
                   {item.label}
                 </span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className={`h-4 w-4 transition-all ${active ? "text-emerald-500 opacity-100" : "translate-x-[-4px] text-slate-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
+
+                {/* Upgraded Pending BP Counter */}
+                {hasBadge ? (
+                  <span
+                    title={`${item.badge} pending review`}
+                    aria-label={`${item.badge} pending practices`}
+                    className={`relative inline-flex shrink-0 items-center gap-1.5 overflow-hidden rounded-full px-2.5 py-1 text-[11px] font-bold tracking-tight tabular-nums transition-all duration-200 ${
+                      active
+                        ? "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-sm shadow-emerald-500/30 ring-1 ring-emerald-400/60"
+                        : "bg-gradient-to-r from-amber-50 via-amber-50 to-orange-50 text-amber-800 shadow-2xs ring-1 ring-amber-300/80 group-hover:from-amber-100 group-hover:to-amber-50 group-hover:ring-amber-400/80"
+                    }`}
+                  >
+                    {/* Subtle glossy sheen sweep */}
+                    <span
+                      aria-hidden="true"
+                      className="sb-counter-shine pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+                    />
+
+                    {/* Live pulse beacon dot */}
+                    <span className="relative flex h-1.5 w-1.5 shrink-0">
+                      <span
+                        className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-75 ${
+                          active ? "bg-emerald-200" : "bg-amber-400"
+                        }`}
+                      />
+                      <span
+                        className={`relative inline-flex h-1.5 w-1.5 rounded-full ${
+                          active ? "bg-white" : "bg-amber-500"
+                        }`}
+                      />
+                    </span>
+
+                    <span className="relative leading-none">
+                      {item.badge > 99 ? "99+" : item.badge}
+                    </span>
+                  </span>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={`h-4 w-4 shrink-0 transition-all ${
+                      active
+                        ? "text-emerald-500 opacity-100"
+                        : "-translate-x-1 text-slate-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                )}
               </Link>
             );
           })}
