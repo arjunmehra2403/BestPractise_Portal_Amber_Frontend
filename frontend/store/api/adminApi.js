@@ -1,11 +1,37 @@
 import { baseApi } from "./baseApi";
 
-// Admin side endpoints
 export const adminApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
+    // ALL BEST PRACTICES
     getAdminPractices: b.query({
-      query: (status = "all") => `/admin/practices?status=${status}`,
+      query: ({ page = 1, limit = 10, status, category, search } = {}) => {
+        const params = new URLSearchParams();
+
+        params.set("page", String(page));
+        params.set("limit", String(limit));
+
+        if (status && status !== "all") {
+          params.set("status", status);
+        }
+
+        if (category && category !== "all") {
+          params.set("category", category);
+        }
+
+        if (search?.trim()) {
+          params.set("search", search.trim());
+        }
+
+        return `/admin/practices?${params.toString()}`;
+      },
+
       providesTags: ["AdminPractices"],
+    }),
+
+    // SINGLE PRACTICE DETAILS
+    getAdminPracticeDetails: b.query({
+      query: (id) => `/practices/${id}`,
+      providesTags: (result, error, id) => [{ type: "Practice", id }],
     }),
 
     reviewPractice: b.mutation({
@@ -14,7 +40,14 @@ export const adminApi = baseApi.injectEndpoints({
         method: "PATCH",
         body,
       }),
-      invalidatesTags: ["AdminPractices", "Feed", "Practice", "MyPractices"],
+
+      invalidatesTags: [
+        "AdminPractices",
+        "Feed",
+        "Practice",
+        "MyPractices",
+        "History",
+      ],
     }),
 
     getUsers: b.query({
@@ -40,7 +73,6 @@ export const adminApi = baseApi.injectEndpoints({
       invalidatesTags: ["Users"],
     }),
 
-    // DELETE USER
     deleteUser: b.mutation({
       query: (id) => ({
         url: `/admin/users/${id}`,
@@ -70,7 +102,6 @@ export const adminApi = baseApi.injectEndpoints({
       providesTags: ["Adoptions"],
     }),
 
-    // PERMANENT HISTORY
     getHistory: b.query({
       query: () => "/admin/history",
       providesTags: ["History"],
@@ -80,6 +111,7 @@ export const adminApi = baseApi.injectEndpoints({
 
 export const {
   useGetAdminPracticesQuery,
+  useGetAdminPracticeDetailsQuery,
   useReviewPracticeMutation,
   useGetUsersQuery,
   useCreateUserMutation,

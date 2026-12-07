@@ -72,9 +72,18 @@ const TAB_CONFIG = {
 
 export default function ReviewPracticesPage() {
   const [status, setStatus] = useState("pending");
-  const query = useGetAdminPracticesQuery(status);
+
+  // Backend paginated response: { success, items, stats, pagination }
+  const query = useGetAdminPracticesQuery({
+    page: 1,
+    limit: 100,
+    status,
+    category: "all",
+    search: "",
+  });
 
   const activeTab = TAB_CONFIG[status];
+  const practices = query.data?.items ?? [];
 
   return (
     <div className="mx-auto w-full space-y-6">
@@ -139,6 +148,7 @@ export default function ReviewPracticesPage() {
           >
             {activeTab.icon}
           </div>
+
           <div>
             <p className="text-sm font-semibold text-slate-900">
               {activeTab.label}
@@ -159,15 +169,17 @@ export default function ReviewPracticesPage() {
       <div className="min-w-0">
         <QueryState
           query={query}
-          isEmpty={!query.data?.length}
+          isEmpty={!practices.length}
           emptyText={`No ${status} practices.`}
         >
           <div className="space-y-5">
-            {query.data?.map((p, index) => (
+            {practices.map((p, index) => (
               <div
                 key={p._id}
                 className="animate-in fade-in slide-in-from-bottom-2 duration-300"
-                style={{ animationDelay: `${Math.min(index * 50, 250)}ms` }}
+                style={{
+                  animationDelay: `${Math.min(index * 50, 250)}ms`,
+                }}
               >
                 <ReviewItem practice={p} />
               </div>
@@ -188,6 +200,7 @@ export default function ReviewPracticesPage() {
           <circle cx="12" cy="12" r="9" />
           <path d="M12 11v5m0-8h.01" strokeLinecap="round" />
         </svg>
+
         <p className="text-xs leading-5 text-slate-500">
           Review each submission carefully before making a decision. Approved
           practices become available in the employee feed.
