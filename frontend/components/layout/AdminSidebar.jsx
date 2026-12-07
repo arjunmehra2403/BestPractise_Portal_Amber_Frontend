@@ -6,7 +6,6 @@ const ITEMS = [
   { href: '/admin/adoptions', label: 'Adoptions', icon: 'adoptions' },
   { href: '/admin/users', label: 'User Management', icon: 'users' },
   { href: '/admin/bp-history', label: 'BP History', icon: 'bpHistory' },
-  { href: '/admin/history', label: 'User Activity Logs', icon: 'history' },
 ];
 
 export default function AdminSidebar(props) {
