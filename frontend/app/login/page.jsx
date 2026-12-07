@@ -23,11 +23,13 @@ const STEPS = [
     text: "Teams adopt it with a plant, target date and clear ownership.",
   },
 ];
+
 const CATEGORIES = [
   "Productivity Improvement",
   "Quality Improvement",
   "NVA Reduction",
 ];
+
 const PLANTS = ["DDN4", "DDN5", "DDN6"];
 
 const Icon = ({ d, className = "h-5 w-5" }) => (
@@ -43,12 +45,13 @@ const Icon = ({ d, className = "h-5 w-5" }) => (
     <path d={d} />
   </svg>
 );
+
 const MAIL = "M4 6h16v12H4zM4 7l8 6 8-6";
 const LOCK = "M6 11h12v9H6zM8 11V8a4 4 0 018 0v3";
 const EYE =
   "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z";
 const EYE_OFF =
-  "M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.800M6.6 6.700C3.7 8.5 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8";
+  "M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.8M6.6 6.7C3.7 8.5 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -64,85 +67,233 @@ export default function LoginPage() {
   };
 
   const field =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100";
+    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
 
   return (
     <main className="grid min-h-screen bg-white text-slate-800 lg:grid-cols-[1.15fr_1fr]">
       <style>{`
-        @keyframes bp-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-        @keyframes bp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-        @keyframes bp-drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(22px,-18px) scale(1.08); } }
-        @keyframes bp-spin { to { transform: rotate(360deg); } }
+        @keyframes bp-up {
+          from { opacity: 0; transform: translateY(18px); }
+          to { opacity: 1; transform: none; }
+        }
+        @keyframes bp-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-6px); }
+        }
+        @keyframes bp-drift {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(22px, -18px) scale(1.08); }
+        }
+        @keyframes bp-spin {
+          to { transform: rotate(360deg); }
+        }
+
+        /* Vertical track draw-in */
         @keyframes bp-line {
-  from {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  to {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
+          from { transform: scaleY(0); opacity: 0; }
+          to { transform: scaleY(1); opacity: 1; }
+        }
 
-@keyframes bp-step {
-  0% {
-    opacity: 0;
-    transform: translateX(-18px) translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) translateY(0);
-  }
-}
+        /* Step dropping entrance from above */
+        @keyframes bp-step-drop {
+          0% {
+            opacity: 0;
+            transform: translateY(-24px) scale(0.97);
+          }
+          68% {
+            opacity: 1;
+            transform: translateY(3px) scale(1.005);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
 
-@keyframes bp-step-glow {
-  0%, 100% {
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-  50% {
-    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.12);
-  }
-}
+        /* Continuous liquid droplet falling down the timeline track */
+        @keyframes bp-droplet-fall {
+          0% {
+            top: 0%;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+          }
+          5% {
+            top: 0%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+          }
+          15% {
+            top: 0%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(0.88);
+          }
+          24% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scaleX(0.78) scaleY(1.38);
+          }
+          33% {
+            top: 50%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.05);
+          }
+          48% {
+            top: 50%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(0.88);
+          }
+          57% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scaleX(0.78) scaleY(1.38);
+          }
+          66% {
+            top: 100%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.05);
+          }
+          84% {
+            top: 100%;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(0.88);
+          }
+          94%, 100% {
+            top: 100%;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.45);
+          }
+        }
 
-.bp-step {
-  opacity: 0;
-  animation: bp-step 0.65s cubic-bezier(.2,.8,.2,1) forwards;
-}
+        /* Droplet impact ripple ring on each step badge */
+        @keyframes bp-droplet-ripple {
+          0% {
+            transform: scale(0.95);
+            opacity: 0;
+          }
+          6% {
+            transform: scale(1);
+            opacity: 0.75;
+          }
+          26% {
+            transform: scale(1.75);
+            opacity: 0;
+          }
+          100% {
+            transform: scale(1.75);
+            opacity: 0;
+          }
+        }
 
-.bp-step-1 {
-  animation-delay: 0.4s;
-}
+        /* Synchronized blinking droplet indicator inside each step */
+        @keyframes bp-droplet-blink {
+          0%, 30%, 100% {
+            opacity: 0.3;
+            transform: scale(0.85);
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+          }
+          7%, 18% {
+            opacity: 1;
+            transform: scale(1.2);
+            box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.55);
+          }
+          12% {
+            opacity: 0.55;
+            transform: scale(0.95);
+          }
+        }
 
-.bp-step-2 {
-  animation-delay: 1.4s;
-}
+        /* Synchronized card highlight as the droplet lands */
+        @keyframes bp-step-highlight {
+          0%, 32%, 100% {
+            border-color: rgba(226, 232, 240, 0.85);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            transform: translateX(0);
+          }
+          8%, 22% {
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.18);
+            transform: translateX(4px);
+          }
+        }
 
-.bp-step-3 {
-  animation-delay: 2.4s;
-}
+        /* Synchronized badge glow */
+        @keyframes bp-badge-glow {
+          0%, 32%, 100% {
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+            transform: scale(1);
+          }
+          8%, 22% {
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 8px 20px rgba(16, 185, 129, 0.4);
+            transform: scale(1.06);
+          }
+        }
 
-.bp-step-card {
-  animation: bp-step-glow 3.5s ease-in-out 3.2s infinite;
-}
+        .bp-up {
+          animation: bp-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .bp-float {
+          animation: bp-float 6s ease-in-out infinite;
+        }
+        .bp-drift {
+          animation: bp-drift 10s ease-in-out infinite;
+        }
+        .bp-spin {
+          animation: bp-spin 0.8s linear infinite;
+        }
+        .bp-line {
+          transform-origin: top;
+          animation: bp-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+        }
 
-@media (prefers-reduced-motion: reduce) {
-  .bp-step {
-    opacity: 1;
-    animation: none;
-  }
+        .bp-step {
+          opacity: 0;
+          animation: bp-step-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .bp-step-1 { animation-delay: 0.25s; }
+        .bp-step-2 { animation-delay: 0.55s; }
+        .bp-step-3 { animation-delay: 0.85s; }
 
-  .bp-step-card {
-    animation: none;
-  }
-}
-        @keyframes bp-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.45); } 50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
-        .bp-up { animation: bp-up .6s cubic-bezier(.2,.8,.2,1) both; }
-        .bp-float { animation: bp-float 6s ease-in-out infinite; }
-        .bp-drift { animation: bp-drift 10s ease-in-out infinite; }
-        .bp-spin { animation: bp-spin .8s linear infinite; }
-        .bp-line { transform-origin: top; animation: bp-line 1s ease-out .6s both; }
-        .bp-pulse { animation: bp-pulse 2.4s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .bp-up,.bp-float,.bp-drift,.bp-line,.bp-pulse { animation: none; } }
+        .bp-droplet {
+          animation: bp-droplet-fall 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.2s infinite;
+          opacity: 0;
+        }
+
+        .bp-ripple {
+          animation: bp-droplet-ripple 4.8s ease-out infinite;
+          opacity: 0;
+        }
+        .bp-blink {
+          animation: bp-droplet-blink 4.8s ease-in-out infinite;
+        }
+        .bp-step-card {
+          animation: bp-step-highlight 4.8s ease-in-out infinite;
+        }
+        .bp-badge-pulse {
+          animation: bp-badge-glow 4.8s ease-in-out infinite;
+        }
+
+        .bp-sync-1 { animation-delay: 1.2s; }
+        .bp-sync-2 { animation-delay: 2.8s; }
+        .bp-sync-3 { animation-delay: 4.4s; }
+
+        @media (prefers-reduced-motion: reduce) {
+          .bp-up,
+          .bp-float,
+          .bp-drift,
+          .bp-line,
+          .bp-step,
+          .bp-droplet,
+          .bp-ripple,
+          .bp-blink,
+          .bp-step-card,
+          .bp-badge-pulse {
+            animation: none;
+            opacity: 1;
+            transform: none;
+          }
+          .bp-droplet,
+          .bp-ripple {
+            display: none;
+          }
+        }
       `}</style>
 
       {/* ---------- Left: product story ---------- */}
@@ -161,26 +312,32 @@ export default function LoginPage() {
           }}
         />
 
-        <div className="bp-up relative flex items-center gap-3">
-          <Image
-            src="/logo.png"
-            alt="Amber Group"
-            width={44}
-            height={44}
-            priority
-            className="h-11 w-11 object-contain"
-          />
+        {/* Brand header */}
+        <div className="bp-up relative flex items-center gap-3.5">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-100 bg-white/90 p-1.5 shadow-sm backdrop-blur">
+            <Image
+              src="/logo.png"
+              alt="Amber Group"
+              width={44}
+              height={44}
+              priority
+              className="h-full w-full object-contain"
+            />
+          </div>
           <div className="leading-tight">
-            <p className="font-bold text-slate-900">Amber Group India</p>
-            <p className="text-xs font-medium uppercase tracking-widest text-emerald-700">
+            <p className="text-base font-bold tracking-tight text-slate-900">
+              Amber Group India
+            </p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
               Best Practice Portal
             </p>
           </div>
         </div>
 
-        <div className="relative">
+        {/* Hero & Droplet Steps */}
+        <div className="relative my-auto py-8">
           <h2
-            className="bp-up max-w-xl text-4xl font-extrabold leading-tight text-slate-900 xl:text-5xl"
+            className="bp-up max-w-xl text-4xl font-extrabold tracking-tight leading-[1.15] text-slate-900 xl:text-5xl"
             style={{ animationDelay: ".1s" }}
           >
             Turn proven ideas into{" "}
@@ -189,7 +346,7 @@ export default function LoginPage() {
             </span>
           </h2>
           <p
-            className="bp-up mt-4 max-w-lg text-base text-slate-600"
+            className="bp-up mt-4 max-w-lg text-base leading-relaxed text-slate-600"
             style={{ animationDelay: ".2s" }}
           >
             A single platform to capture, approve and replicate operational
@@ -197,59 +354,82 @@ export default function LoginPage() {
           </p>
 
           <div
-            className="mt-8 flex flex-wrap gap-2 bp-up"
+            className="bp-up mt-7 flex flex-wrap gap-2"
             style={{ animationDelay: ".3s" }}
           >
             {CATEGORIES.map((c) => (
               <span
                 key={c}
-                className="rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-xs font-medium text-emerald-800 shadow-sm"
+                className="rounded-full border border-emerald-200/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-emerald-800 shadow-sm backdrop-blur-sm transition hover:border-emerald-300 hover:bg-white"
               >
                 {c}
               </span>
             ))}
           </div>
 
-          <div className="relative mt-10 grid max-w-xl gap-5">
-            {/* Animated connecting line */}
-            <div
-              className="bp-line absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-emerald-400 via-emerald-500 to-amber-300"
-              style={{
-                transformOrigin: "top",
-                animationDelay: "0.8s",
-              }}
-            />
+          {/* Droplet Timeline */}
+          <div className="relative mt-10 grid max-w-xl gap-4">
+            {/* Track + Falling Liquid Droplet */}
+            <div className="pointer-events-none absolute inset-y-10 left-[21px] w-px">
+              <div className="bp-line h-full w-full bg-gradient-to-b from-emerald-400 via-teal-400 to-amber-300/90" />
 
-            {STEPS.map((s, i) => (
-              <div
-                key={s.no}
-                className={`bp-step bp-step-${i + 1} relative flex gap-4`}
-              >
-                {/* Step number */}
-                <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-emerald-500 bg-emerald-600 text-sm font-bold text-white shadow-md shadow-emerald-500/20">
-                  {s.no}
-                </span>
+              {/* Animated Droplet Bead */}
+              <div className="bp-droplet absolute left-1/2">
+                <div className="relative flex items-center justify-center">
+                  <span className="absolute h-5 w-5 rounded-full bg-emerald-400/35 blur-[3px]" />
+                  <span className="relative block h-3.5 w-2.5 rounded-b-full rounded-tl-full rounded-tr-full rotate-45 bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-500 shadow-[0_0_12px_rgba(16,185,129,0.8)] ring-2 ring-white/80" />
+                </div>
+              </div>
+            </div>
 
-                {/* Step content */}
-                <div className="bp-step-card flex-1 rounded-2xl border border-slate-100 bg-white/95 px-4 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
-                  <div className="flex items-center justify-between">
-                    <p className="font-semibold text-slate-900">{s.title}</p>
-
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
-                      Step {s.no}
+            {STEPS.map((s, i) => {
+              const syncClass = `bp-sync-${i + 1}`;
+              return (
+                <div
+                  key={s.no}
+                  className={`bp-step bp-step-${i + 1} relative flex items-center gap-4`}
+                >
+                  {/* Step Node with Droplet Ripple */}
+                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center">
+                    <span
+                      className={`bp-ripple ${syncClass} absolute inset-0 rounded-full border-2 border-emerald-400/80 bg-emerald-400/15`}
+                    />
+                    <span
+                      className={`bp-badge-pulse ${syncClass} relative grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-emerald-500 to-teal-600 text-sm font-bold text-white shadow-md shadow-emerald-500/25`}
+                    >
+                      {s.no}
                     </span>
                   </div>
 
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                    {s.text}
-                  </p>
+                  {/* Step Content Card */}
+                  <div
+                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[15px] font-semibold tracking-tight text-slate-900">
+                        {s.title}
+                      </p>
+
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                        <span
+                          className={`bp-blink ${syncClass} h-1.5 w-1.5 rounded-full bg-emerald-500`}
+                        />
+                        Step {s.no}
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                      {s.text}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        <div className="relative flex items-center justify-between">
+        {/* Footer */}
+        <div className="relative flex items-center justify-between border-t border-emerald-900/5 pt-5">
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Implemented across
@@ -257,9 +437,10 @@ export default function LoginPage() {
             {PLANTS.map((p, i) => (
               <span
                 key={p}
-                className="bp-float rounded-lg bg-slate-900/90 px-2.5 py-1 text-xs font-semibold text-white"
+                className="bp-float inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 px-2.5 py-1 text-xs font-semibold text-white shadow-sm"
                 style={{ animationDelay: `${i * 0.5}s` }}
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 {p}
               </span>
             ))}
@@ -271,11 +452,13 @@ export default function LoginPage() {
       </section>
 
       {/* ---------- Right: sign in ---------- */}
-      <section className="relative flex items-center justify-center overflow-hidden bg-slate-50 p-6">
+      <section className="relative flex items-center justify-center overflow-hidden bg-slate-50 p-6 sm:p-10">
         <div className="bp-drift absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl lg:hidden" />
+        <div className="bp-drift absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl lg:hidden" />
+
         <form
           onSubmit={handleSubmit}
-          className="bp-up relative w-full max-w-md space-y-6 rounded-3xl border border-slate-100 bg-white p-8 shadow-2xl shadow-emerald-900/10 sm:p-10"
+          className="bp-up relative w-full max-w-md space-y-6 rounded-3xl border border-slate-200/70 bg-white p-8 shadow-2xl shadow-emerald-900/10 sm:p-10"
         >
           <div>
             <Image
@@ -286,17 +469,20 @@ export default function LoginPage() {
               priority
               className="mb-5 h-12 w-12 object-contain lg:hidden"
             />
-            <h1 className="text-2xl font-bold text-slate-900">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">
+              Portal Access
+            </p>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
               Sign in to your account
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-slate-500">
               Access the Best Practice Portal with your company credentials.
             </p>
           </div>
 
           <div className="space-y-4">
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-slate-700">
+              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Work email
               </span>
               <div className="relative">
@@ -316,7 +502,7 @@ export default function LoginPage() {
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-sm font-medium text-slate-700">
+              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Password
               </span>
               <div className="relative">
@@ -345,8 +531,9 @@ export default function LoginPage() {
           </div>
 
           <button
+            type="submit"
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {isLoading && (
               <span className="bp-spin h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
@@ -354,10 +541,10 @@ export default function LoginPage() {
             {isLoading ? "Signing in…" : "Sign in"}
           </button>
 
-          <div className="flex items-start gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/70 bg-amber-50/90 p-3.5 text-xs leading-relaxed text-amber-900">
             <Icon
               d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"
-              className="mt-0.5 h-4 w-4 shrink-0"
+              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
             />
             <p>
               Authorized Amber Group personnel only. Accounts are created by
