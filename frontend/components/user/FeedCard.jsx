@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
+  BadgeCheck,
   Building2,
   Calendar,
   CheckCircle2,
@@ -13,18 +14,33 @@ import {
 import PracticeCard from "@/components/practice/PracticeCard";
 import Avatar from "@/components/common/Avatar";
 import AdoptModal from "./AdoptModal";
+import { useGetMeQuery } from "@/store/api/authApi";
 import { formatDate } from "@/lib/utils";
 
 export default function FeedCard({ practice }) {
   const [open, setOpen] = useState(false);
+  const { data: me } = useGetMeQuery();
+  const isMine = !!me && String(practice.author?._id) === String(me.id);
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      className={`relative ${isMine ? "rounded-2xl ring-2 ring-emerald-200/70" : ""}`}
     >
-      <PracticeCard practice={practice}>
+      {/* "My BP" badge */}
+      {isMine && (
+        <span className="absolute -top-3 left-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-emerald-500/25">
+          <BadgeCheck className="h-3.5 w-3.5" />
+          My BP
+        </span>
+      )}
+
+      <PracticeCard
+        practice={practice}
+        authorName={isMine ? `${practice.author?.name} (You)` : undefined}
+      >
         <footer className="mt-5 border-t border-slate-100 pt-5">
           {practice.adoptions?.length > 0 && (
             <div className="mb-5">

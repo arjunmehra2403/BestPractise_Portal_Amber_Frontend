@@ -144,7 +144,9 @@ export default function Sidebar({ title, items, open, onClose }) {
                 >
                   <Icon name={item.icon} />
                 </span>
-                <span className="flex-1 truncate">{item.label}</span>
+                <span className="min-w-0 flex-1 whitespace-normal break-words leading-tight">
+                  {item.label}
+                </span>
                 <svg
                   viewBox="0 0 24 24"
                   className={`h-4 w-4 transition-all ${active ? "text-emerald-500 opacity-100" : "translate-x-[-4px] text-slate-300 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`}

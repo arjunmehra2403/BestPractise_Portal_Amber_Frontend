@@ -37,8 +37,8 @@ export default function SubmitPracticeForm() {
 
   return (
     <form onSubmit={handleSubmit} className="card space-y-4 p-6">
-      <input className="inp" placeholder="Plan name" required maxLength={120} value={form.planName} onChange={set('planName')} />
-      <input className="inp" placeholder="BP name" required maxLength={160} value={form.bpName} onChange={set('bpName')} />
+      <input className="inp" placeholder="Plant name" required maxLength={120} value={form.planName} onChange={set('planName')} />
+      <input className="inp" placeholder="BP Theme" required maxLength={160} value={form.bpName} onChange={set('bpName')} />
       <select className="inp" value={form.category} onChange={set('category')}>
         {CATEGORIES.map(c => <option key={c} className="bg-white text-slate-800">{c}</option>)}
       </select>

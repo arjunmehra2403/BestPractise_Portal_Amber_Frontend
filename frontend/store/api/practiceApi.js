@@ -19,6 +19,28 @@ export const practiceApi = baseApi.injectEndpoints({
       providesTags: ["MyPractices"],
     }),
 
+    // Logged-in user ki approved practices (server-side pagination + filters)
+    getMyApprovedPractices: b.query({
+      query: ({ page = 1, limit = 9, category, q } = {}) => ({
+        url: "/practices/mine/approved",
+        params: {
+          page,
+          limit,
+          ...(category && { category }),
+          ...(q && { q }),
+        },
+      }),
+      // Har item ka alag tag + list ka tag: precise invalidation
+      providesTags: (result) => [
+        { type: "MyPractices", id: "APPROVED_LIST" },
+        ...(result?.items ?? []).map(({ _id }) => ({
+          type: "MyPractices",
+          id: _id,
+        })),
+      ],
+      keepUnusedDataFor: 120, // page/filter par wapas aane par instant dikhe
+    }),
+
     submitPractice: b.mutation({
       query: (formData) => ({
         url: "/practices",
@@ -34,7 +56,13 @@ export const practiceApi = baseApi.injectEndpoints({
         method: "POST",
         body,
       }),
-      invalidatesTags: ["Feed", "Practice", "Adoptions", "Audit"],
+      invalidatesTags: [
+        "Feed",
+        "Practice",
+        "MyPractices",
+        "Adoptions",
+        "Audit",
+      ],
     }),
 
     getAdminHistory: b.query({
@@ -58,7 +86,9 @@ export const {
   useGetFeedQuery,
   useGetPracticeByIdQuery,
   useGetMyPracticesQuery,
+  useGetMyApprovedPracticesQuery,
   useSubmitPracticeMutation,
   useAdoptPracticeMutation,
   useGetAdminHistoryQuery,
+  usePrefetch, 
 } = practiceApi;

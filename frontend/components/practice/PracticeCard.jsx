@@ -1,10 +1,19 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Avatar from "@/components/common/Avatar";
 import Badge from "@/components/common/Badge";
 import { API_URL, CATEGORY_STYLE } from "@/lib/constants";
 import { formatDateTime } from "@/lib/utils";
 
 export default function PracticeCard({ practice: p, authorName, children }) {
+  const pathname = usePathname();
+
+  const detailsHref = `${
+    pathname?.startsWith("/admin") ? "/admin/practices" : "/user/practices"
+  }/${p._id}`;
+
   return (
     <article className="card relative animate-up overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-900/5">
       <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-300" />
@@ -26,7 +35,7 @@ export default function PracticeCard({ practice: p, authorName, children }) {
 
       <div className="mt-4">
         <Link
-          href={`/user/practices/${p._id}`}
+          href={detailsHref}
           className="group inline-flex max-w-full items-center gap-2"
         >
           <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-emerald-700">
@@ -70,7 +79,7 @@ export default function PracticeCard({ practice: p, authorName, children }) {
 
       <div className="mt-3">
         <Link
-          href={`/user/practices/${p._id}`}
+          href={detailsHref}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 transition hover:text-emerald-900"
         >
           View full details
