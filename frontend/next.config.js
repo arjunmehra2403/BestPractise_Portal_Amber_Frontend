@@ -56,7 +56,7 @@ const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'${process.env.
 module.exports = {
   poweredByHeader: false,
   reactStrictMode: true,
-  // /api/... ki saari requests Vercel se Render backend par jayengi
+  // All Request Send to Render Dahsbaord
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${process.env.BACKEND_URL}/api/:path*` }];
   },

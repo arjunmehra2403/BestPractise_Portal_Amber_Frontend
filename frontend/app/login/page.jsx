@@ -1,10 +1,19 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { Playfair_Display } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { useLoginMutation } from "@/store/api/authApi";
 import { homeFor } from "@/hooks/useAuthGuard";
 import { run } from "@/lib/notify";
+
+// Heading ke liye: asli bold + italic (faux bold nahi)
+const serif = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  style: ["italic"],
+  display: "swap",
+});
 
 const STEPS = [
   {
@@ -67,10 +76,10 @@ export default function LoginPage() {
   };
 
   const field =
-    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
+    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-3.5 pl-11 pr-4 text-[15px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
 
   return (
-    <main className="grid min-h-screen bg-white text-slate-800 lg:grid-cols-[1.15fr_1fr]">
+    <main className="grid min-h-screen bg-white text-slate-800 lg:grid-cols-2">
       <style>{`
         @keyframes bp-up {
           from { opacity: 0; transform: translateY(18px); }
@@ -226,6 +235,12 @@ export default function LoginPage() {
           }
         }
 
+        /* Heading underline: haath se khinchi hui line jaisa draw hota hai */
+        @keyframes bp-draw {
+          from { stroke-dashoffset: 320; }
+          to { stroke-dashoffset: 0; }
+        }
+
         .bp-up {
           animation: bp-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
@@ -241,6 +256,12 @@ export default function LoginPage() {
         .bp-line {
           transform-origin: top;
           animation: bp-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+        }
+
+        .bp-underline {
+          stroke-dasharray: 320;
+          stroke-dashoffset: 320;
+          animation: bp-draw 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
         }
 
         .bp-step {
@@ -293,11 +314,15 @@ export default function LoginPage() {
           .bp-ripple {
             display: none;
           }
+          .bp-underline {
+            animation: none;
+            stroke-dashoffset: 0;
+          }
         }
       `}</style>
 
       {/* ---------- Left: product story ---------- */}
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-12 lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-12 py-9 lg:flex lg:flex-col lg:justify-between xl:px-16">
         <div className="bp-drift absolute -left-24 -top-24 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl" />
         <div
           className="bp-drift absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-amber-200/50 blur-3xl"
@@ -335,18 +360,45 @@ export default function LoginPage() {
         </div>
 
         {/* Hero & Droplet Steps */}
-        <div className="relative my-auto py-8">
+        <div className="relative my-auto py-2">
           <h2
-            className="bp-up max-w-xl text-4xl font-extrabold tracking-tight leading-[1.15] text-slate-900 xl:text-5xl"
+            className={`bp-up ${serif.className} max-w-2xl text-4xl font-bold italic leading-[1.12] tracking-tight text-slate-900 xl:text-[3.5rem]`}
             style={{ animationDelay: ".1s" }}
           >
-            Turn proven ideas into{" "}
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              standard practice.
+            <span className="block">Turn proven ideas into</span>
+
+            <span className="relative mt-1 inline-block pb-3 pr-2">
+              <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text pr-1 font-extrabold text-transparent">
+                standard practice.
+              </span>
+
+              {/* Animated underline */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 12"
+                preserveAspectRatio="none"
+                className="absolute -bottom-0.5 left-0 h-3 w-full"
+              >
+                <defs>
+                  <linearGradient id="bp-ul" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor="#10b981" />
+                    <stop offset="1" stopColor="#14b8a6" />
+                  </linearGradient>
+                </defs>
+                <path
+                  className="bp-underline"
+                  d="M2 8 C 60 2, 120 11, 180 5 S 270 3, 298 7"
+                  fill="none"
+                  stroke="url(#bp-ul)"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
           </h2>
+
           <p
-            className="bp-up mt-4 max-w-lg text-base leading-relaxed text-slate-600"
+            className="bp-up mt-4 max-w-xl text-base leading-relaxed text-slate-600"
             style={{ animationDelay: ".2s" }}
           >
             A single platform to capture, approve and replicate operational
@@ -354,7 +406,7 @@ export default function LoginPage() {
           </p>
 
           <div
-            className="bp-up mt-7 flex flex-wrap gap-2"
+            className="bp-up mt-5 flex flex-wrap gap-2"
             style={{ animationDelay: ".3s" }}
           >
             {CATEGORIES.map((c) => (
@@ -368,7 +420,7 @@ export default function LoginPage() {
           </div>
 
           {/* Droplet Timeline */}
-          <div className="relative mt-10 grid max-w-xl gap-4">
+          <div className="relative mt-8 grid max-w-2xl gap-3.5">
             {/* Track + Falling Liquid Droplet */}
             <div className="pointer-events-none absolute inset-y-10 left-[21px] w-px">
               <div className="bp-line h-full w-full bg-gradient-to-b from-emerald-400 via-teal-400 to-amber-300/90" />
@@ -403,7 +455,7 @@ export default function LoginPage() {
 
                   {/* Step Content Card */}
                   <div
-                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3.5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
+                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[15px] font-semibold tracking-tight text-slate-900">
@@ -429,7 +481,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <div className="relative flex items-center justify-between border-t border-emerald-900/5 pt-5">
+        <div className="relative flex items-center justify-between border-t border-emerald-900/5 pt-4">
           <div className="flex items-center gap-2">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Implemented across
@@ -453,12 +505,27 @@ export default function LoginPage() {
 
       {/* ---------- Right: sign in ---------- */}
       <section className="relative flex items-center justify-center overflow-hidden bg-slate-50 p-6 sm:p-10">
+        {/* Dot pattern background (centre mein saaf, kinaron par fade) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(5,150,105,.28) 1.2px, transparent 1.2px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "radial-gradient(ellipse 75% 70% at 50% 50%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 70% at 50% 50%, black 30%, transparent 100%)",
+          }}
+        />
+
         <div className="bp-drift absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl lg:hidden" />
         <div className="bp-drift absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl lg:hidden" />
 
         <form
           onSubmit={handleSubmit}
-          className="bp-up relative w-full max-w-md space-y-6 rounded-3xl border border-slate-200/70 bg-white p-8 shadow-2xl shadow-emerald-900/10 sm:p-10"
+          className="bp-up relative w-full max-w-lg space-y-7 rounded-3xl border border-slate-200/80 bg-white p-8 shadow-2xl shadow-emerald-900/15 ring-1 ring-emerald-900/5 sm:p-12"
         >
           <div>
             <Image
@@ -472,10 +539,10 @@ export default function LoginPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">
               Portal Access
             </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900">
               Sign in to your account
             </h1>
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-500">
               Access the Best Practice Portal with your company credentials.
             </p>
           </div>
@@ -533,7 +600,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-4 text-[15px] font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {isLoading && (
               <span className="bp-spin h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
