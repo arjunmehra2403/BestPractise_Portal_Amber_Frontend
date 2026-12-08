@@ -404,13 +404,22 @@ export default function AllBestPractices() {
       refetchOnMountOrArgChange: true,
     });
 
-  const items = data?.items || [];
-  const stats = data?.stats || {};
+  // Backend directly returns an array
+  const items = Array.isArray(data) ? data : [];
 
-  const pagination = data?.pagination || {
-    currentPage: page,
-    totalPages: 0,
-    totalItems: 0,
+  const stats = useMemo(() => {
+    return {
+      total: items.length,
+      pending: items.filter((p) => p.status === "pending").length,
+      accepted: items.filter((p) => p.status === "accepted").length,
+      rejected: items.filter((p) => p.status === "rejected").length,
+    };
+  }, [items]);
+
+  const pagination = {
+    currentPage: 1,
+    totalPages: 1,
+    totalItems: items.length,
     hasNextPage: false,
     hasPrevPage: false,
   };
