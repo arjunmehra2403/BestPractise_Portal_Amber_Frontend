@@ -83,7 +83,10 @@ export default function ReviewPracticesPage() {
   });
 
   const activeTab = TAB_CONFIG[status];
-  const practices = query.data?.items ?? [];
+
+  const practices = Array.isArray(query.data)
+    ? query.data
+    : (query.data?.items ?? []);
 
   return (
     <div className="mx-auto w-full space-y-6">
