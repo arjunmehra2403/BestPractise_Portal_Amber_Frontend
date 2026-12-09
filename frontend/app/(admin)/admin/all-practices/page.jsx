@@ -404,7 +404,6 @@ export default function AllBestPractices() {
       refetchOnMountOrArgChange: true,
     });
 
-  // Backend directly returns an array
   const items = Array.isArray(data) ? data : [];
 
   const stats = useMemo(() => {

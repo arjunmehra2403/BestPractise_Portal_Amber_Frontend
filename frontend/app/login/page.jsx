@@ -7,11 +7,11 @@ import { useLoginMutation } from "@/store/api/authApi";
 import { homeFor } from "@/hooks/useAuthGuard";
 import { run } from "@/lib/notify";
 
-// Heading ke liye: asli bold + italic (faux bold nahi)
+// Heading font: normal (first line) + italic (highlighted phrase) dono styles load honge
 const serif = Playfair_Display({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  style: ["italic"],
+  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -241,6 +241,18 @@ export default function LoginPage() {
           to { stroke-dashoffset: 0; }
         }
 
+        /* Premium heading: gradient ke upar halki si chamak (shimmer) */
+        @keyframes bp-shimmer {
+          from { background-position: 0% 50%; }
+          to { background-position: 100% 50%; }
+        }
+
+        /* Heading ke paas chhota sparkle twinkle */
+        @keyframes bp-twinkle {
+          0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+          50% { opacity: 1; transform: scale(1.15) rotate(18deg); }
+        }
+
         .bp-up {
           animation: bp-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
@@ -262,6 +274,33 @@ export default function LoginPage() {
           stroke-dasharray: 320;
           stroke-dashoffset: 320;
           animation: bp-draw 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+        }
+        .bp-underline-2 {
+          stroke-dasharray: 320;
+          stroke-dashoffset: 320;
+          animation: bp-draw 1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+        }
+
+        /* Italic highlight phrase: emerald → teal gradient with slow shimmer */
+        .bp-gradient-text {
+          background-image: linear-gradient(
+            100deg,
+            #047857 0%,
+            #10b981 28%,
+            #2dd4bf 50%,
+            #10b981 72%,
+            #047857 100%
+          );
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          animation: bp-shimmer 6s ease-in-out 1.4s infinite alternate;
+        }
+
+        .bp-twinkle {
+          animation: bp-twinkle 3.2s ease-in-out infinite;
         }
 
         .bp-step {
@@ -305,7 +344,9 @@ export default function LoginPage() {
           .bp-ripple,
           .bp-blink,
           .bp-step-card,
-          .bp-badge-pulse {
+          .bp-badge-pulse,
+          .bp-gradient-text,
+          .bp-twinkle {
             animation: none;
             opacity: 1;
             transform: none;
@@ -314,7 +355,8 @@ export default function LoginPage() {
           .bp-ripple {
             display: none;
           }
-          .bp-underline {
+          .bp-underline,
+          .bp-underline-2 {
             animation: none;
             stroke-dashoffset: 0;
           }
@@ -362,35 +404,59 @@ export default function LoginPage() {
         {/* Hero & Droplet Steps */}
         <div className="relative my-auto py-2">
           <h2
-            className={`bp-up ${serif.className} max-w-2xl text-4xl font-bold italic leading-[1.12] tracking-tight text-slate-900 xl:text-[3.5rem]`}
+            className={`bp-up ${serif.className} max-w-2xl text-4xl leading-[1.1] tracking-tight text-slate-900 xl:text-[3.5rem]`}
             style={{ animationDelay: ".1s" }}
           >
-            <span className="block">Turn proven ideas into</span>
+            {/* Line 1: normal (upright), refined weight */}
+            <span className="block font-semibold not-italic text-slate-800">
+              Turn proven ideas into
+            </span>
 
-            <span className="relative mt-1 inline-block pb-3 pr-2">
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text pr-1 font-extrabold text-transparent">
+            {/* Line 2: only this phrase is italic */}
+            <span className="relative mt-1.5 inline-block pb-4 pr-4">
+              <span className="bp-gradient-text font-extrabold italic">
                 standard practice.
               </span>
 
-              {/* Animated underline */}
+              {/* Twinkling sparkle accent */}
               <svg
                 aria-hidden="true"
-                viewBox="0 0 300 12"
+                viewBox="0 0 24 24"
+                className="bp-twinkle absolute -right-1 -top-1 h-5 w-5 text-amber-400 xl:-top-2 xl:h-6 xl:w-6"
+                fill="currentColor"
+              >
+                <path d="M12 0c.7 6.2 5.8 11.3 12 12-6.2.7-11.3 5.8-12 12-.7-6.2-5.8-11.3-12-12C6.2 11.3 11.3 6.2 12 0z" />
+              </svg>
+
+              {/* Animated hand-drawn double underline */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 300 16"
                 preserveAspectRatio="none"
-                className="absolute -bottom-0.5 left-0 h-3 w-full"
+                className="absolute -bottom-0.5 left-0 h-4 w-full"
               >
                 <defs>
                   <linearGradient id="bp-ul" x1="0" x2="1" y1="0" y2="0">
                     <stop offset="0" stopColor="#10b981" />
-                    <stop offset="1" stopColor="#14b8a6" />
+                    <stop offset="0.7" stopColor="#14b8a6" />
+                    <stop offset="1" stopColor="#f59e0b" />
                   </linearGradient>
                 </defs>
                 <path
                   className="bp-underline"
-                  d="M2 8 C 60 2, 120 11, 180 5 S 270 3, 298 7"
+                  d="M2 7 C 60 2, 120 10, 180 5 S 270 3, 298 6"
                   fill="none"
                   stroke="url(#bp-ul)"
                   strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  className="bp-underline-2"
+                  d="M40 13 C 100 9, 170 14, 250 10"
+                  fill="none"
+                  stroke="url(#bp-ul)"
+                  strokeOpacity="0.55"
+                  strokeWidth="1.8"
                   strokeLinecap="round"
                 />
               </svg>

@@ -5,7 +5,6 @@ import Spinner from '@/components/common/Spinner';
 import { useGetMeQuery } from '@/store/api/authApi';
 import { homeFor } from '@/hooks/useAuthGuard';
 
-// Role ke hisaab se sahi dashboard par bhejta hai
 export default function Home() {
   const router = useRouter();
   const { data: me, isError } = useGetMeQuery();
