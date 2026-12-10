@@ -7,7 +7,6 @@ import { useLoginMutation } from "@/store/api/authApi";
 import { homeFor } from "@/hooks/useAuthGuard";
 import { run } from "@/lib/notify";
 
-// Heading font: normal (first line) + italic (highlighted phrase) dono styles load honge
 const serif = Playfair_Display({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
@@ -40,6 +39,17 @@ const CATEGORIES = [
 ];
 
 const PLANTS = ["DDN4", "DDN5", "DDN6"];
+
+const STEP_START = 0.7;
+const STEP_GAP = 1.2;
+const STEP_ENTER = 0.9; 
+const LINE_DURATION = STEP_GAP * (STEPS.length - 1) + 0.6;
+const LOOP_START = +(
+  STEP_START +
+  STEP_GAP * (STEPS.length - 1) +
+  STEP_ENTER +
+  0.2
+).toFixed(2);
 
 const Icon = ({ d, className = "h-5 w-5" }) => (
   <svg
@@ -76,10 +86,10 @@ export default function LoginPage() {
   };
 
   const field =
-    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-3.5 pl-11 pr-4 text-[15px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
+    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-[clamp(0.65rem,1.7vh,0.95rem)] pl-11 pr-4 text-[15px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
 
   return (
-    <main className="grid min-h-screen bg-white text-slate-800 lg:grid-cols-2">
+    <main className="grid min-h-dvh bg-white text-slate-800 lg:h-dvh lg:grid-cols-2 lg:overflow-hidden">
       <style>{`
         @keyframes bp-up {
           from { opacity: 0; transform: translateY(18px); }
@@ -97,26 +107,38 @@ export default function LoginPage() {
           to { transform: rotate(360deg); }
         }
 
-        /* Vertical track draw-in */
+        /* Vertical track: steps ke saath upar se neeche grow hota hai */
         @keyframes bp-line {
           from { transform: scaleY(0); opacity: 0; }
+          12% { opacity: 1; }
           to { transform: scaleY(1); opacity: 1; }
         }
 
-        /* Step dropping entrance from above */
+        /* Step entrance: upar se halka girta hai, fade + blur clear hota hai */
         @keyframes bp-step-drop {
           0% {
             opacity: 0;
-            transform: translateY(-24px) scale(0.97);
+            transform: translateY(-22px) scale(0.96);
+            filter: blur(6px);
           }
-          68% {
+          60% {
             opacity: 1;
             transform: translateY(3px) scale(1.005);
+            filter: blur(0);
           }
           100% {
             opacity: 1;
             transform: translateY(0) scale(1);
+            filter: blur(0);
           }
+        }
+
+        /* Number badge: spring jaisa pop */
+        @keyframes bp-node-pop {
+          0% { opacity: 0; transform: scale(0.3); }
+          55% { opacity: 1; transform: scale(1.14); }
+          78% { transform: scale(0.96); }
+          100% { opacity: 1; transform: scale(1); }
         }
 
         /* Continuous liquid droplet falling down the timeline track */
@@ -265,9 +287,12 @@ export default function LoginPage() {
         .bp-spin {
           animation: bp-spin 0.8s linear infinite;
         }
+
+        /* Track: pehle step ke saath shuru, aakhri step tak grow */
         .bp-line {
           transform-origin: top;
-          animation: bp-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+          opacity: 0;
+          animation: bp-line ${LINE_DURATION}s cubic-bezier(0.45, 0, 0.25, 1) ${STEP_START + 0.15}s both;
         }
 
         .bp-underline {
@@ -303,16 +328,20 @@ export default function LoginPage() {
           animation: bp-twinkle 3.2s ease-in-out infinite;
         }
 
+        /* Har step ka apna delay --d variable se aata hai (ek-ek karke) */
         .bp-step {
           opacity: 0;
-          animation: bp-step-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          will-change: transform, opacity, filter;
+          animation: bp-step-drop ${STEP_ENTER}s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
         }
-        .bp-step-1 { animation-delay: 0.25s; }
-        .bp-step-2 { animation-delay: 0.55s; }
-        .bp-step-3 { animation-delay: 0.85s; }
+        .bp-node {
+          opacity: 0;
+          animation: bp-node-pop 0.65s cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--d, 0s) + 0.25s) forwards;
+        }
 
+        /* Loop animations: sab steps aane ke baad shuru */
         .bp-droplet {
-          animation: bp-droplet-fall 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.2s infinite;
+          animation: bp-droplet-fall 4.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) ${LOOP_START}s infinite;
           opacity: 0;
         }
 
@@ -330,9 +359,9 @@ export default function LoginPage() {
           animation: bp-badge-glow 4.8s ease-in-out infinite;
         }
 
-        .bp-sync-1 { animation-delay: 1.2s; }
-        .bp-sync-2 { animation-delay: 2.8s; }
-        .bp-sync-3 { animation-delay: 4.4s; }
+        .bp-sync-1 { animation-delay: ${LOOP_START}s; }
+        .bp-sync-2 { animation-delay: ${(LOOP_START + 1.6).toFixed(2)}s; }
+        .bp-sync-3 { animation-delay: ${(LOOP_START + 3.2).toFixed(2)}s; }
 
         @media (prefers-reduced-motion: reduce) {
           .bp-up,
@@ -340,6 +369,7 @@ export default function LoginPage() {
           .bp-drift,
           .bp-line,
           .bp-step,
+          .bp-node,
           .bp-droplet,
           .bp-ripple,
           .bp-blink,
@@ -350,6 +380,7 @@ export default function LoginPage() {
             animation: none;
             opacity: 1;
             transform: none;
+            filter: none;
           }
           .bp-droplet,
           .bp-ripple {
@@ -364,7 +395,7 @@ export default function LoginPage() {
       `}</style>
 
       {/* ---------- Left: product story ---------- */}
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-12 py-9 lg:flex lg:flex-col lg:justify-between xl:px-16">
+      <section className="relative hidden min-h-0 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-10 py-[clamp(1rem,3.2vh,2.25rem)] lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:px-16">
         <div className="bp-drift absolute -left-24 -top-24 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl" />
         <div
           className="bp-drift absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-amber-200/50 blur-3xl"
@@ -380,7 +411,7 @@ export default function LoginPage() {
         />
 
         {/* Brand header */}
-        <div className="bp-up relative flex items-center gap-3.5">
+        <div className="bp-up relative flex shrink-0 items-center gap-3.5">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-100 bg-white/90 p-1.5 shadow-sm backdrop-blur">
             <Image
               src="/logo.png"
@@ -402,9 +433,9 @@ export default function LoginPage() {
         </div>
 
         {/* Hero & Droplet Steps */}
-        <div className="relative my-auto py-2">
+        <div className="relative my-auto min-h-0 py-2">
           <h2
-            className={`bp-up ${serif.className} max-w-2xl text-4xl leading-[1.1] tracking-tight text-slate-900 xl:text-[3.5rem]`}
+            className={`bp-up ${serif.className} max-w-2xl text-[clamp(2rem,6.2vh,3.5rem)] leading-[1.1] tracking-tight text-slate-900`}
             style={{ animationDelay: ".1s" }}
           >
             {/* Line 1: normal (upright), refined weight */}
@@ -464,7 +495,7 @@ export default function LoginPage() {
           </h2>
 
           <p
-            className="bp-up mt-4 max-w-xl text-base leading-relaxed text-slate-600"
+            className="bp-up mt-[clamp(0.5rem,1.8vh,1rem)] max-w-xl text-[clamp(0.85rem,2vh,1rem)] leading-relaxed text-slate-600"
             style={{ animationDelay: ".2s" }}
           >
             A single platform to capture, approve and replicate operational
@@ -472,7 +503,7 @@ export default function LoginPage() {
           </p>
 
           <div
-            className="bp-up mt-5 flex flex-wrap gap-2"
+            className="bp-up mt-[clamp(0.6rem,2vh,1.25rem)] flex flex-wrap gap-2 [@media(max-height:680px)]:hidden"
             style={{ animationDelay: ".3s" }}
           >
             {CATEGORIES.map((c) => (
@@ -486,7 +517,7 @@ export default function LoginPage() {
           </div>
 
           {/* Droplet Timeline */}
-          <div className="relative mt-8 grid max-w-2xl gap-3.5">
+          <div className="relative mt-[clamp(0.75rem,3vh,2rem)] grid max-w-2xl gap-[clamp(0.5rem,1.6vh,0.875rem)]">
             {/* Track + Falling Liquid Droplet */}
             <div className="pointer-events-none absolute inset-y-10 left-[21px] w-px">
               <div className="bp-line h-full w-full bg-gradient-to-b from-emerald-400 via-teal-400 to-amber-300/90" />
@@ -502,13 +533,15 @@ export default function LoginPage() {
 
             {STEPS.map((s, i) => {
               const syncClass = `bp-sync-${i + 1}`;
+              const delay = `${(STEP_START + i * STEP_GAP).toFixed(2)}s`;
               return (
                 <div
                   key={s.no}
-                  className={`bp-step bp-step-${i + 1} relative flex items-center gap-4`}
+                  className="bp-step relative flex items-center gap-4"
+                  style={{ "--d": delay }}
                 >
                   {/* Step Node with Droplet Ripple */}
-                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center">
+                  <div className="bp-node relative z-10 flex h-11 w-11 shrink-0 items-center justify-center">
                     <span
                       className={`bp-ripple ${syncClass} absolute inset-0 rounded-full border-2 border-emerald-400/80 bg-emerald-400/15`}
                     />
@@ -521,7 +554,7 @@ export default function LoginPage() {
 
                   {/* Step Content Card */}
                   <div
-                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-3 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
+                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-[clamp(0.4rem,1.3vh,0.75rem)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[15px] font-semibold tracking-tight text-slate-900">
@@ -536,7 +569,7 @@ export default function LoginPage() {
                       </span>
                     </div>
 
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-1 text-[clamp(0.75rem,1.7vh,0.875rem)] leading-relaxed text-slate-600 [@media(max-height:600px)]:hidden">
                       {s.text}
                     </p>
                   </div>
@@ -547,8 +580,8 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <div className="relative flex items-center justify-between border-t border-emerald-900/5 pt-4">
-          <div className="flex items-center gap-2">
+        <div className="relative flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-emerald-900/5 pt-3">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
               Implemented across
             </span>
@@ -570,7 +603,7 @@ export default function LoginPage() {
       </section>
 
       {/* ---------- Right: sign in ---------- */}
-      <section className="relative flex items-center justify-center overflow-hidden bg-slate-50 p-6 sm:p-10">
+      <section className="relative flex min-h-dvh overflow-x-hidden overflow-y-auto bg-slate-50 p-4 sm:p-8 lg:h-dvh lg:min-h-0 lg:p-[clamp(1rem,3vh,2.5rem)]">
         {/* Dot pattern background (centre mein saaf, kinaron par fade) */}
         <div
           aria-hidden="true"
@@ -586,12 +619,13 @@ export default function LoginPage() {
           }}
         />
 
-        <div className="bp-drift absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl lg:hidden" />
-        <div className="bp-drift absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl lg:hidden" />
+        <div className="bp-drift pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl lg:hidden" />
+        <div className="bp-drift pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl lg:hidden" />
 
+        {/* m-auto: form hamesha center me, chhoti screen par andar scroll */}
         <form
           onSubmit={handleSubmit}
-          className="bp-up relative w-full max-w-lg space-y-7 rounded-3xl border border-slate-200/80 bg-white p-8 shadow-2xl shadow-emerald-900/15 ring-1 ring-emerald-900/5 sm:p-12"
+          className="bp-up relative z-10 m-auto w-full max-w-lg space-y-[clamp(1rem,2.8vh,1.75rem)] rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl shadow-emerald-900/15 ring-1 ring-emerald-900/5 sm:p-10 lg:p-[clamp(1.5rem,4.5vh,3rem)]"
         >
           <div>
             <Image
@@ -605,7 +639,7 @@ export default function LoginPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">
               Portal Access
             </p>
-            <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-1.5 text-[clamp(1.5rem,3.8vh,1.875rem)] font-bold tracking-tight text-slate-900 max-lg:text-3xl">
               Sign in to your account
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-500">
@@ -613,7 +647,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-[clamp(0.75rem,2vh,1rem)]">
             <label className="block">
               <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
                 Work email
@@ -666,7 +700,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-4 text-[15px] font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-[clamp(0.75rem,2vh,1rem)] text-[15px] font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
           >
             {isLoading && (
               <span className="bp-spin h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
