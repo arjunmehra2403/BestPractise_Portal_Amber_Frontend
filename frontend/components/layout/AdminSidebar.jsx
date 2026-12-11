@@ -1,5 +1,5 @@
 import Sidebar from "./Sidebar";
-import { useGetAdminPracticesQuery } from "@/store/api/adminApi";
+import { useGetPendingCountQuery } from "@/store/api/adminApi";
 
 const ITEMS = [
   { href: "/admin", label: "Overview", icon: "overview" },
@@ -15,21 +15,12 @@ const ITEMS = [
 ];
 
 export default function AdminSidebar(props) {
-  const { data } = useGetAdminPracticesQuery(
-    {
-      page: 1,
-      limit: 1,
-      status: "pending",
-      category: "all",
-      search: "",
-    },
-    {
-      pollingInterval: 15000,
-      refetchOnFocus: true,
-    },
-  );
+  const { data } = useGetPendingCountQuery(undefined, {
+    pollingInterval: 15000,
+    refetchOnFocus: true,
+  });
 
-  const pendingCount = data?.stats?.pending ?? 0;
+  const pendingCount = data?.pending ?? 0;
 
   const sidebarItems = ITEMS.map((item) => ({
     ...item,

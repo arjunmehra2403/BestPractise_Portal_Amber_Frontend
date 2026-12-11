@@ -17,6 +17,10 @@ const ICONS = {
   submit: "M12 8v8M8 12h8M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
   folder:
     "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z",
+  folder:
+    "M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z",
+  allPractices: "M4 6h16M4 12h16M4 18h10",
+  adoptions: "M16 11a4 4 0 10-8 0M4 20v-1a5 5 0 015-5h6a5 5 0 015 5v1",
 };
 
 const Icon = ({ name, className = "h-5 w-5" }) => (

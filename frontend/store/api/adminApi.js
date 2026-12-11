@@ -28,6 +28,12 @@ export const adminApi = baseApi.injectEndpoints({
       providesTags: ["AdminPractices"],
     }),
 
+    // PENDING COUNT (sidebar badge)
+    getPendingCount: b.query({
+      query: () => "/admin/practices/pending-count",
+      providesTags: ["AdminPractices"],
+    }),
+
     // SINGLE PRACTICE DETAILS
     getAdminPracticeDetails: b.query({
       query: (id) => `/practices/${id}`,
@@ -111,6 +117,7 @@ export const adminApi = baseApi.injectEndpoints({
 
 export const {
   useGetAdminPracticesQuery,
+  useGetPendingCountQuery,
   useGetAdminPracticeDetailsQuery,
   useReviewPracticeMutation,
   useGetUsersQuery,

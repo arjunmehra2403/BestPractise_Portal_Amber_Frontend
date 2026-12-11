@@ -7,6 +7,7 @@ import { useLoginMutation } from "@/store/api/authApi";
 import { homeFor } from "@/hooks/useAuthGuard";
 import { run } from "@/lib/notify";
 
+// Heading font: normal (first line) + italic (highlighted phrase) dono styles load honge
 const serif = Playfair_Display({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
@@ -40,9 +41,14 @@ const CATEGORIES = [
 
 const PLANTS = ["DDN4", "DDN5", "DDN6"];
 
+/* ---------- Steps timing (seconds) ----------
+   STEP_START : pehla step kab aayega
+   STEP_GAP   : do steps ke beech ka gap
+   Loop (droplet/glow) tab shuru hota hai jab teeno steps aa chuke hon.
+*/
 const STEP_START = 0.7;
 const STEP_GAP = 1.2;
-const STEP_ENTER = 0.9; 
+const STEP_ENTER = 0.9; // ek step ki entrance animation ki duration
 const LINE_DURATION = STEP_GAP * (STEPS.length - 1) + 0.6;
 const LOOP_START = +(
   STEP_START +
@@ -85,6 +91,7 @@ export default function LoginPage() {
     if (user) router.replace(homeFor(user.role));
   };
 
+  // Input padding screen ki height ke hisaab se adjust hota hai
   const field =
     "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-[clamp(0.65rem,1.7vh,0.95rem)] pl-11 pr-4 text-[15px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
 
@@ -107,14 +114,13 @@ export default function LoginPage() {
           to { transform: rotate(360deg); }
         }
 
-        /* Vertical track: steps ke saath upar se neeche grow hota hai */
+        
         @keyframes bp-line {
           from { transform: scaleY(0); opacity: 0; }
           12% { opacity: 1; }
           to { transform: scaleY(1); opacity: 1; }
         }
 
-        /* Step entrance: upar se halka girta hai, fade + blur clear hota hai */
         @keyframes bp-step-drop {
           0% {
             opacity: 0;
@@ -502,6 +508,7 @@ export default function LoginPage() {
             improvements across every plant.
           </p>
 
+          {/* Chips: bahut chhoti screen height par hide ho jate hain */}
           <div
             className="bp-up mt-[clamp(0.6rem,2vh,1.25rem)] flex flex-wrap gap-2 [@media(max-height:680px)]:hidden"
             style={{ animationDelay: ".3s" }}
