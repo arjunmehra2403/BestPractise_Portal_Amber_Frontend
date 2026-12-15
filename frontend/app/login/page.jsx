@@ -725,6 +725,16 @@ export default function LoginPage() {
               your administrator.
             </p>
           </div>
+
+          {/* Developer Credit */}
+          <p className="text-center text-[10px] font-medium tracking-wide text-slate-400">
+            Designed & Developed by{" "}
+            <span className="font-semibold text-slate-500">
+              Arjun Singh Mehra
+            </span>
+            <span className="mx-1">·</span>
+            For Amber Group India
+          </p>
         </form>
       </section>
     </main>
