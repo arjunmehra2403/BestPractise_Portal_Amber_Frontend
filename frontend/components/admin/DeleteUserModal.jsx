@@ -1,8 +1,7 @@
+"use client";
 
-'use client';
-
-import { useEffect } from 'react';
-import Avatar from '@/components/common/Avatar';
+import { useEffect } from "react";
+import Avatar from "@/components/common/Avatar";
 
 export default function DeleteUserModal({
   user,
@@ -12,15 +11,15 @@ export default function DeleteUserModal({
 }) {
   useEffect(() => {
     const handleEscape = (event) => {
-      if (event.key === 'Escape' && !isDeleting) {
+      if (event.key === "Escape" && !isDeleting) {
         onClose();
       }
     };
 
-    document.addEventListener('keydown', handleEscape);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [onClose, isDeleting]);
 
@@ -28,29 +27,24 @@ export default function DeleteUserModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#25365e]/65 p-4 backdrop-blur-md animate-in fade-in duration-200"
       onMouseDown={(event) => {
-        if (
-          event.target === event.currentTarget &&
-          !isDeleting
-        ) {
+        if (event.target === event.currentTarget && !isDeleting) {
           onClose();
         }
       }}
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/70 bg-white shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-3 duration-300">
-
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#445fa0]/15 bg-white shadow-2xl shadow-[#25365e]/20 animate-in zoom-in-95 slide-in-from-bottom-3 duration-300">
         {/* Top accent */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-rose-400 via-red-500 to-orange-400" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#25365e] via-[#445fa0] to-[#ff0007]" />
 
         <div className="p-7 sm:p-8">
-
           {/* Delete icon */}
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-100 to-red-50 shadow-inner ring-1 ring-red-100">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-50 to-red-100 shadow-inner ring-1 ring-rose-200">
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="h-8 w-8 text-red-600"
+              className="h-8 w-8 text-[#ff0007]"
               stroke="currentColor"
               strokeWidth="1.8"
               strokeLinecap="round"
@@ -65,35 +59,33 @@ export default function DeleteUserModal({
 
           {/* Heading */}
           <div className="mt-5 text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-red-500">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff0007]">
               Permanent action
             </p>
 
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#25365e]">
               Delete this user?
             </h2>
 
             <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-slate-500">
-              Are you sure you want to permanently delete this
-              account? This action cannot be undone.
+              Are you sure you want to permanently delete this account? This
+              action cannot be undone.
             </p>
           </div>
 
           {/* User information */}
-          <div className="mt-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[#445fa0]/15 bg-[#F7F9FC] p-4">
             <Avatar name={user.name} size="h-12 w-12" />
 
             <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold text-slate-900">
+              <p className="truncate font-semibold text-[#25365e]">
                 {user.name}
               </p>
 
-              <p className="truncate text-xs text-slate-500">
-                {user.email}
-              </p>
+              <p className="truncate text-xs text-slate-500">{user.email}</p>
             </div>
 
-            <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold capitalize text-slate-600 ring-1 ring-slate-200">
+            <span className="rounded-full border border-[#445fa0]/15 bg-[#EEF2FA] px-3 py-1 text-xs font-semibold capitalize text-[#445fa0]">
               {user.role}
             </span>
           </div>
@@ -114,21 +106,19 @@ export default function DeleteUserModal({
             </svg>
 
             <p className="text-xs leading-5 text-amber-800">
-              <span className="font-bold">Important:</span>{' '}
-              The user account will be deleted. Related practice
-              records and history are retained according to the
-              system deletion policy.
+              <span className="font-bold">Important:</span> The user account
+              will be deleted. Related practice records and history are retained
+              according to the system deletion policy.
             </p>
           </div>
 
           {/* Buttons */}
           <div className="mt-7 grid grid-cols-2 gap-3">
-
             <button
               type="button"
               onClick={onClose}
               disabled={isDeleting}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-[#445fa0]/20 bg-white px-4 py-3 text-sm font-semibold text-[#25365e] transition duration-200 hover:border-[#445fa0]/40 hover:bg-[#EEF2FA] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Cancel
             </button>
@@ -137,7 +127,7 @@ export default function DeleteUserModal({
               type="button"
               onClick={onConfirm}
               disabled={isDeleting}
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-red-500/20 transition hover:-translate-y-0.5 hover:from-red-700 hover:to-rose-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff0007] to-[#d90006] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-rose-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-rose-500/25 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isDeleting ? (
                 <>
@@ -145,7 +135,7 @@ export default function DeleteUserModal({
                   Deleting...
                 </>
               ) : (
-                'Yes, Delete User'
+                "Yes, Delete User"
               )}
             </button>
           </div>
@@ -153,7 +143,6 @@ export default function DeleteUserModal({
           <p className="mt-4 text-center text-[11px] text-slate-400">
             Please verify the account before proceeding.
           </p>
-
         </div>
       </div>
     </div>

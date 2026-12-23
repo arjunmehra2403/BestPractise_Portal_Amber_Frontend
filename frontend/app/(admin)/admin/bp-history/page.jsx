@@ -83,9 +83,6 @@ const EVENT_CONFIG = {
 
 // ---------------- DATA HELPERS ----------------
 
-// Handles common API response formats:
-// [], { users: [] }, { practices: [] }, { items: [] }, { data: [] }
-
 const extractArray = (payload, keys = []) => {
   if (Array.isArray(payload)) return payload;
 
@@ -200,7 +197,7 @@ const getActivityMessage = (item) => {
 
 function Avatar({ name }) {
   return (
-    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-teal-100 text-sm font-bold text-emerald-800">
+    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#DCE3F0] bg-gradient-to-br from-[#EAF0FC] to-[#DCE5F5] text-sm font-bold text-[#25365E]">
       {getInitials(name)}
     </div>
   );
@@ -229,8 +226,8 @@ function InfoItem({ label, value, icon: Icon }) {
         {label}
       </p>
 
-      <div className="mt-1 flex min-w-0 items-center gap-2 text-sm font-medium text-slate-700">
-        {Icon && <Icon size={14} className="shrink-0 text-slate-400" />}
+      <div className="mt-1 flex min-w-0 items-center gap-2 text-sm font-medium text-[#25365E]">
+        {Icon && <Icon size={14} className="shrink-0 text-[#445FA0]" />}
         <span className="break-words">{value}</span>
       </div>
     </div>
@@ -241,10 +238,10 @@ function DetailRow({ label, value }) {
   if (value === null || value === undefined || value === "") return null;
 
   return (
-    <div className="flex flex-col gap-1 border-b border-slate-100 py-2 last:border-0 sm:flex-row sm:justify-between sm:gap-4">
+    <div className="flex flex-col gap-1 border-b border-[#E8ECF4] py-2 last:border-0 sm:flex-row sm:justify-between sm:gap-4">
       <span className="text-xs font-medium text-slate-500">{label}</span>
 
-      <span className="break-words text-sm font-medium text-slate-800 sm:max-w-[65%] sm:text-right">
+      <span className="break-words text-sm font-medium text-[#25365E] sm:max-w-[65%] sm:text-right">
         {value}
       </span>
     </div>
@@ -266,10 +263,10 @@ function ActivityDetails({ item }) {
       details.adoptions.length > 0);
 
   return (
-    <details className="group mt-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 [&::-webkit-details-marker]:hidden">
+    <details className="group mt-4 overflow-hidden rounded-xl border border-[#DCE3F0] bg-[#F1F4FA]/70">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-[#25365E] transition hover:bg-[#EAF0FC] [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2">
-          <Layers3 size={16} className="text-emerald-600" />
+          <Layers3 size={16} className="text-[#445FA0]" />
           View complete activity details
         </span>
 
@@ -279,24 +276,22 @@ function ActivityDetails({ item }) {
         />
       </summary>
 
-      <div className="border-t border-slate-200 bg-white px-4 py-4">
+      <div className="border-t border-[#DCE3F0] bg-white px-4 py-4">
         {/* ACTIVITY SUMMARY */}
-        <div className="mb-4 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+        <div className="mb-4 rounded-xl border border-[#DCE3F0] bg-[#F1F4FA] p-4">
           <div className="flex items-start gap-3">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-emerald-700 shadow-sm">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#445FA0] shadow-sm">
               <Icon size={19} />
             </div>
 
             <div className="min-w-0">
-              <p className="text-sm font-bold text-emerald-900">
-                {config.label}
-              </p>
+              <p className="text-sm font-bold text-[#25365E]">{config.label}</p>
 
-              <p className="mt-1 text-sm leading-relaxed text-emerald-800">
+              <p className="mt-1 text-sm leading-relaxed text-[#445FA0]">
                 {getActivityMessage(item)}
               </p>
 
-              <p className="mt-1 text-xs text-emerald-700/70">
+              <p className="mt-1 text-xs text-slate-500">
                 {config.description}
               </p>
             </div>
@@ -320,8 +315,8 @@ function ActivityDetails({ item }) {
 
         {/* BEST PRACTICE INFORMATION */}
         {(practice.bpName || practice.planName || practice.category) && (
-          <div className="rounded-xl border border-slate-200 p-4">
-            <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="rounded-xl border border-[#DCE3F0] p-4">
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#445FA0]">
               Best Practice Information
             </h4>
 
@@ -423,12 +418,12 @@ function ActivityDetails({ item }) {
 
         {/* UPLOADED FILE */}
         {details.fileName && (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="mt-4 rounded-lg border border-[#DCE3F0] bg-[#F1F4FA] p-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#445FA0]">
               Uploaded Attachment
             </p>
 
-            <p className="mt-1 break-words text-sm font-medium text-slate-700">
+            <p className="mt-1 break-words text-sm font-medium text-[#25365E]">
               {details.fileName}
             </p>
           </div>
@@ -436,8 +431,8 @@ function ActivityDetails({ item }) {
 
         {/* DESCRIPTION */}
         {practice.description && (
-          <div className="mt-4 rounded-lg bg-slate-50 p-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <div className="mt-4 rounded-lg bg-[#F1F4FA] p-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#445FA0]">
               Best Practice Description
             </p>
 
@@ -460,7 +455,7 @@ function HistoryCard({ item, index }) {
 
   return (
     <article
-      className="group relative rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg hover:shadow-emerald-900/[0.04] sm:p-5"
+      className="group relative rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#AEBFDF] hover:shadow-lg hover:shadow-[#25365E]/[0.04] sm:p-5"
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -469,7 +464,7 @@ function HistoryCard({ item, index }) {
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate text-sm font-bold text-slate-900">
+              <h3 className="truncate text-sm font-bold text-[#25365E]">
                 {user.name || "Unknown user"}
               </h3>
 
@@ -489,14 +484,14 @@ function HistoryCard({ item, index }) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 self-start rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
-          <User size={15} className="text-emerald-600" />
+        <div className="flex shrink-0 items-center gap-2 self-start rounded-lg bg-[#F1F4FA] px-3 py-2 text-xs font-medium text-slate-600">
+          <User size={15} className="text-[#445FA0]" />
           {user.role || "User"}
         </div>
       </div>
 
       {/* PRACTICE SUMMARY */}
-      <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-slate-100 bg-slate-50/70 p-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-[#E8ECF4] bg-[#F8F9FC] p-3 sm:grid-cols-2 lg:grid-cols-3">
         <InfoItem
           label="Best Practice"
           value={practice.bpName || "Practice information unavailable"}
@@ -515,7 +510,7 @@ function HistoryCard({ item, index }) {
             Activity performed by
           </p>
 
-          <p className="mt-1 truncate text-sm font-semibold text-slate-700">
+          <p className="mt-1 truncate text-sm font-semibold text-[#25365E]">
             {actor?.name || "Not available"}
           </p>
 
@@ -540,19 +535,19 @@ function HistorySkeleton() {
       {[1, 2, 3].map((item) => (
         <div
           key={item}
-          className="animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+          className="animate-pulse rounded-2xl border border-[#DCE3F0] bg-white p-5"
         >
           <div className="flex gap-3">
-            <div className="h-10 w-10 rounded-xl bg-slate-100" />
+            <div className="h-10 w-10 rounded-xl bg-[#E8ECF4]" />
 
             <div className="flex-1 space-y-2">
-              <div className="h-4 w-40 rounded bg-slate-100" />
-              <div className="h-3 w-56 max-w-full rounded bg-slate-100" />
+              <div className="h-4 w-40 rounded bg-[#E8ECF4]" />
+              <div className="h-3 w-56 max-w-full rounded bg-[#E8ECF4]" />
             </div>
           </div>
 
-          <div className="mt-5 h-20 rounded-xl bg-slate-100" />
-          <div className="mt-4 h-10 rounded-xl bg-slate-100" />
+          <div className="mt-5 h-20 rounded-xl bg-[#E8ECF4]" />
+          <div className="mt-4 h-10 rounded-xl bg-[#E8ECF4]" />
         </div>
       ))}
     </div>
@@ -563,12 +558,12 @@ function HistorySkeleton() {
 
 function EmptyState({ filtered, onClear }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-16 text-center">
-      <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
+    <div className="rounded-2xl border border-dashed border-[#C9D3E5] bg-white px-5 py-16 text-center">
+      <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-[#EAF0FC] text-[#445FA0]">
         <History size={30} />
       </div>
 
-      <h3 className="mt-5 text-lg font-bold text-slate-900">
+      <h3 className="mt-5 text-lg font-bold text-[#25365E]">
         {filtered ? "No matching history found" : "No BP history yet"}
       </h3>
 
@@ -581,7 +576,7 @@ function EmptyState({ filtered, onClear }) {
       {filtered && (
         <button
           onClick={onClear}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#445FA0] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#25365E]"
         >
           <X size={15} />
           Clear filters
@@ -689,16 +684,16 @@ export default function BPHistoryPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50/80 px-3 py-5 sm:px-5 sm:py-7 lg:px-7">
+    <main className="min-h-screen bg-[#F1F4FA] px-3 py-5 sm:px-5 sm:py-7 lg:px-7">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* HEADER */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 p-5 text-white shadow-xl shadow-emerald-900/10 sm:p-7 lg:p-8">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#25365E] via-[#344D80] to-[#445FA0] p-5 text-white shadow-xl shadow-[#25365E]/10 sm:p-7 lg:p-8">
           <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-teal-300/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-[#8EA7DC]/20 blur-3xl" />
 
           <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-emerald-50 backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-blue-50 backdrop-blur">
                 <ShieldCheck size={14} />
                 ADMINISTRATION • RECORD MANAGEMENT
               </div>
@@ -707,7 +702,7 @@ export default function BPHistoryPage() {
                 BP History
               </h1>
 
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-emerald-50/90 sm:text-base">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-blue-50/90 sm:text-base">
                 Track every best practice activity, from submission and approval
                 to adoption and permanent user records.
               </p>
@@ -719,7 +714,7 @@ export default function BPHistoryPage() {
               </div>
 
               <div>
-                <p className="text-xs font-medium text-emerald-100">
+                <p className="text-xs font-medium text-blue-100">
                   Total recorded events
                 </p>
 
@@ -730,7 +725,7 @@ export default function BPHistoryPage() {
             </div>
           </div>
 
-          <div className="relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-emerald-50/90">
+          <div className="relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-4 text-xs text-blue-50/90">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 size={14} />
               Permanent BP records
@@ -750,18 +745,18 @@ export default function BPHistoryPage() {
 
         {/* SUMMARY */}
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">
                 Total Records
               </span>
 
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#EAF0FC] text-[#445FA0]">
                 <Layers3 size={17} />
               </span>
             </div>
 
-            <p className="mt-3 text-2xl font-extrabold text-slate-900">
+            <p className="mt-3 text-2xl font-extrabold text-[#25365E]">
               {isLoading ? "—" : totalItems.toLocaleString("en-IN")}
             </p>
 
@@ -770,43 +765,43 @@ export default function BPHistoryPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">
                 Submissions
               </span>
 
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-blue-600">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#EAF0FC] text-[#445FA0]">
                 <FileText size={17} />
               </span>
             </div>
 
-            <p className="mt-3 text-2xl font-extrabold text-slate-900">
+            <p className="mt-3 text-2xl font-extrabold text-[#25365E]">
               {items.filter((i) => i.eventType === "BP_SUBMITTED").length}
             </p>
 
             <p className="mt-1 text-[11px] text-slate-400">On this page</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">
                 Approvals
               </span>
 
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-50 text-teal-600">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 text-emerald-600">
                 <BadgeCheck size={17} />
               </span>
             </div>
 
-            <p className="mt-3 text-2xl font-extrabold text-slate-900">
+            <p className="mt-3 text-2xl font-extrabold text-[#25365E]">
               {items.filter((i) => i.eventType === "BP_ACCEPTED").length}
             </p>
 
             <p className="mt-1 text-[11px] text-slate-400">On this page</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500">
                 Adoptions
@@ -817,7 +812,7 @@ export default function BPHistoryPage() {
               </span>
             </div>
 
-            <p className="mt-3 text-2xl font-extrabold text-slate-900">
+            <p className="mt-3 text-2xl font-extrabold text-[#25365E]">
               {items.filter((i) => i.eventType === "BP_ADOPTED").length}
             </p>
 
@@ -826,11 +821,11 @@ export default function BPHistoryPage() {
         </section>
 
         {/* FILTERS */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <section className="rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
-                <Filter size={18} className="text-emerald-600" />
+              <h2 className="flex items-center gap-2 text-base font-bold text-[#25365E]">
+                <Filter size={18} className="text-[#445FA0]" />
                 Filter BP History
               </h2>
 
@@ -842,7 +837,7 @@ export default function BPHistoryPage() {
             <button
               onClick={() => refetch()}
               disabled={isFetching}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DCE3F0] px-3 py-2 text-xs font-semibold text-[#445FA0] transition hover:border-[#AEBFDF] hover:bg-[#F1F4FA] hover:text-[#25365E] disabled:opacity-50"
             >
               <RefreshCw
                 size={14}
@@ -863,7 +858,7 @@ export default function BPHistoryPage() {
                 <select
                   value={eventType}
                   onChange={(e) => setEventType(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
+                  className="h-11 w-full rounded-xl border border-[#DCE3F0] bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#445FA0] focus:ring-4 focus:ring-[#445FA0]/10"
                 >
                   {EVENT_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -876,7 +871,7 @@ export default function BPHistoryPage() {
               {/* USER DROPDOWN */}
               <div>
                 <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                  <Users size={14} className="text-emerald-600" />
+                  <Users size={14} className="text-[#445FA0]" />
                   Select User
                 </label>
 
@@ -884,7 +879,7 @@ export default function BPHistoryPage() {
                   value={userInput}
                   onChange={(e) => handleUserChange(e.target.value)}
                   disabled={usersLoading || usersError}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                  className="h-11 w-full rounded-xl border border-[#DCE3F0] bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#445FA0] focus:ring-4 focus:ring-[#445FA0]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
                 >
                   <option value="">
                     {usersLoading
@@ -918,7 +913,7 @@ export default function BPHistoryPage() {
               {/* BP DROPDOWN */}
               <div>
                 <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-                  <FileText size={14} className="text-emerald-600" />
+                  <FileText size={14} className="text-[#445FA0]" />
                   Select Best Practice
                 </label>
 
@@ -926,7 +921,7 @@ export default function BPHistoryPage() {
                   value={practiceInput}
                   onChange={(e) => setPracticeInput(e.target.value)}
                   disabled={!userInput || practicesLoading || practicesError}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                  className="h-11 w-full rounded-xl border border-[#DCE3F0] bg-white px-3 text-sm text-slate-700 outline-none transition focus:border-[#445FA0] focus:ring-4 focus:ring-[#445FA0]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
                 >
                   <option value="">
                     {!userInput
@@ -965,7 +960,7 @@ export default function BPHistoryPage() {
               <div className="flex items-end gap-2">
                 <button
                   type="submit"
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 text-sm font-bold text-white shadow-md shadow-emerald-600/15 transition hover:-translate-y-0.5 hover:from-emerald-700 hover:to-teal-700"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#445FA0] to-[#25365E] px-4 text-sm font-bold text-white shadow-md shadow-[#445FA0]/15 transition hover:-translate-y-0.5 hover:from-[#344D80] hover:to-[#1C2B4C]"
                 >
                   <Search size={16} />
                   Apply Filters
@@ -975,7 +970,7 @@ export default function BPHistoryPage() {
                   type="button"
                   onClick={clearFilters}
                   title="Clear filters"
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#DCE3F0] text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                 >
                   <X size={17} />
                 </button>
@@ -985,13 +980,13 @@ export default function BPHistoryPage() {
 
           {/* ACTIVE FILTERS */}
           {hasFilters && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E8ECF4] pt-3">
               <span className="text-xs font-medium text-slate-400">
                 Active filters:
               </span>
 
               {filters.eventType && (
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <span className="rounded-full bg-[#EAF0FC] px-3 py-1 text-xs font-semibold text-[#445FA0]">
                   {getEventConfig(filters.eventType).label}
                 </span>
               )}
@@ -1032,8 +1027,8 @@ export default function BPHistoryPage() {
         <section>
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                <Activity size={20} className="text-emerald-600" />
+              <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#25365E]">
+                <Activity size={20} className="text-[#445FA0]" />
                 Activity Timeline
               </h2>
 
@@ -1057,7 +1052,7 @@ export default function BPHistoryPage() {
                   setLimit(Number(e.target.value));
                   setPage(1);
                 }}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 outline-none focus:border-emerald-500"
+                className="h-9 rounded-lg border border-[#DCE3F0] bg-white px-2 text-xs font-semibold text-[#25365E] outline-none focus:border-[#445FA0]"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -1070,7 +1065,7 @@ export default function BPHistoryPage() {
           </div>
 
           {isFetching && !isLoading && (
-            <div className="mb-3 flex items-center gap-2 text-xs font-medium text-emerald-700">
+            <div className="mb-3 flex items-center gap-2 text-xs font-medium text-[#445FA0]">
               <RefreshCw size={13} className="animate-spin" />
               Updating history...
             </div>
@@ -1084,7 +1079,7 @@ export default function BPHistoryPage() {
                 <XCircle size={24} />
               </div>
 
-              <h3 className="mt-4 font-bold text-slate-900">
+              <h3 className="mt-4 font-bold text-[#25365E]">
                 Unable to load BP history
               </h3>
 
@@ -1095,7 +1090,7 @@ export default function BPHistoryPage() {
 
               <button
                 onClick={() => refetch()}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#445FA0] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#25365E]"
               >
                 <RefreshCw size={15} />
                 Try again
@@ -1114,16 +1109,16 @@ export default function BPHistoryPage() {
               </div>
 
               {/* PAGINATION */}
-              <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-[#DCE3F0] bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs font-medium text-slate-500">
                   Showing{" "}
-                  <span className="font-bold text-slate-800">
+                  <span className="font-bold text-[#25365E]">
                     {totalItems === 0 ? 0 : (page - 1) * limit + 1}
                     {"–"}
                     {Math.min(page * limit, totalItems)}
                   </span>{" "}
                   of{" "}
-                  <span className="font-bold text-slate-800">{totalItems}</span>{" "}
+                  <span className="font-bold text-[#25365E]">{totalItems}</span>{" "}
                   records
                 </p>
 
@@ -1131,20 +1126,20 @@ export default function BPHistoryPage() {
                   <button
                     onClick={() => changePage(page - 1)}
                     disabled={!pagination.hasPrevPage || isFetching}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#DCE3F0] px-3 text-xs font-semibold text-slate-600 transition hover:border-[#AEBFDF] hover:bg-[#F1F4FA] hover:text-[#445FA0] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ArrowLeft size={15} />
                     Previous
                   </button>
 
-                  <span className="min-w-20 text-center text-xs font-bold text-slate-700">
+                  <span className="min-w-20 text-center text-xs font-bold text-[#25365E]">
                     Page {page} of {Math.max(totalPages, 1)}
                   </span>
 
                   <button
                     onClick={() => changePage(page + 1)}
                     disabled={!pagination.hasNextPage || isFetching}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#DCE3F0] px-3 text-xs font-semibold text-slate-600 transition hover:border-[#AEBFDF] hover:bg-[#F1F4FA] hover:text-[#445FA0] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next
                     <ArrowRight size={15} />
@@ -1156,17 +1151,17 @@ export default function BPHistoryPage() {
         </section>
 
         {/* FOOTER NOTE */}
-        <div className="flex flex-col gap-2 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50/80 to-teal-50/80 p-4 sm:flex-row sm:items-center">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-emerald-700 shadow-sm">
+        <div className="flex flex-col gap-2 rounded-2xl border border-[#DCE3F0] bg-gradient-to-r from-[#EAF0FC] to-white p-4 sm:flex-row sm:items-center">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#445FA0] shadow-sm">
             <ShieldCheck size={18} />
           </div>
 
           <div>
-            <p className="text-xs font-bold text-emerald-900">
+            <p className="text-xs font-bold text-[#25365E]">
               Permanent history protection
             </p>
 
-            <p className="mt-0.5 text-xs leading-relaxed text-emerald-800/80">
+            <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
               These records are fetched from PracticeHistory. Unlike the 30-day
               audit logs, this collection has no automatic TTL expiry.
             </p>

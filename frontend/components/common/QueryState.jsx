@@ -4,7 +4,8 @@ import { getErrorMessage } from '@/lib/utils';
 /**
  * Loading / Error / Empty states ek jagah handle karta hai.
  * <QueryState query={result} isEmpty={!data?.length} emptyText="Nothing here">...</QueryState>
- */
+*/
+
 export default function QueryState({ query, isEmpty, emptyText = 'Nothing to show.', children }) {
   if (query.isLoading) return <Spinner />;
   if (query.isError) {

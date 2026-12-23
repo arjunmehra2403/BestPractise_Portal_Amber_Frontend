@@ -13,7 +13,6 @@ const greeting = () => {
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 };
 
-/* Time-of-day icon (replaces the 👋 emoji) */
 const periodOf = () => {
   const h = new Date().getHours();
 
@@ -32,7 +31,6 @@ function PeriodIcon({ period }) {
   };
 
   if (period === "morning") {
-    // Sunrise
     return (
       <svg {...common}>
         <path d="M3 18h18" />
@@ -43,16 +41,14 @@ function PeriodIcon({ period }) {
   }
 
   if (period === "afternoon") {
-    // Full sun
     return (
       <svg {...common}>
         <circle cx="12" cy="12" r="4" />
-        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l-1.4 1.4" />
       </svg>
     );
   }
 
-  // Moon (evening)
   return (
     <svg {...common}>
       <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
@@ -83,19 +79,20 @@ export default function Topbar({ me, onMenu }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.12)] backdrop-blur-2xl">
-      {/* Soft ambient glow behind the bar */}
+    <header className="sticky top-0 z-30 border-b border-[#DCE3F0] bg-white/95 shadow-[0_8px_30px_-16px_rgba(37,54,94,0.25)] backdrop-blur-2xl">
+      {/* Background decoration */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -left-24 -top-24 h-56 w-56 rounded-full bg-emerald-200/30 blur-3xl" />
-        <div className="absolute -right-20 -top-28 h-56 w-56 rounded-full bg-teal-200/30 blur-3xl" />
+        <div className="absolute -left-24 -top-24 h-56 w-56 rounded-full bg-[#445FA0]/10 blur-3xl" />
+        <div className="absolute -right-20 -top-28 h-56 w-56 rounded-full bg-[#FF0007]/[0.06] blur-3xl" />
+
         <div
-          className="absolute inset-0 opacity-[0.35]"
+          className="absolute inset-0 opacity-[0.25]"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(16,185,129,0.14) 1px, transparent 1px)",
+              "radial-gradient(rgba(68,95,160,0.16) 1px, transparent 1px)",
             backgroundSize: "18px 18px",
             maskImage:
               "linear-gradient(to right, transparent, black 30%, black 70%, transparent)",
@@ -111,7 +108,7 @@ export default function Topbar({ me, onMenu }) {
           type="button"
           onClick={onMenu}
           aria-label="Open navigation menu"
-          className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white/90 text-slate-600 shadow-sm transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 active:scale-95 lg:hidden"
+          className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#DCE3F0] bg-white text-[#25365E] shadow-sm transition-all duration-200 hover:border-[#445FA0]/40 hover:bg-[#F1F4FA] hover:text-[#445FA0] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#445FA0] focus-visible:ring-offset-2 active:scale-95 lg:hidden"
         >
           <svg
             className="h-5 w-5"
@@ -135,9 +132,9 @@ export default function Topbar({ me, onMenu }) {
 
         {/* Greeting & Date */}
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
-          {/* Time-of-day badge (replaces emoji) */}
+          {/* Time Icon */}
           <div
-            className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-500 to-teal-600 text-white shadow-[0_8px_18px_-6px_rgba(16,185,129,0.65)] ring-1 ring-white/40 sm:flex"
+            className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#445FA0] to-[#25365E] text-white shadow-[0_8px_18px_-6px_rgba(37,54,94,0.55)] ring-1 ring-white/40 sm:flex"
             title={`Good ${period}`}
             aria-hidden="true"
           >
@@ -148,16 +145,17 @@ export default function Topbar({ me, onMenu }) {
           </div>
 
           <div className="min-w-0">
-            <h1 className="truncate text-base font-extrabold leading-tight tracking-tight text-slate-900 sm:text-xl">
+            <h1 className="truncate text-base font-extrabold leading-tight tracking-tight text-[#25365E] sm:text-xl">
               {greeting()},{" "}
-              <span className="bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-500 bg-clip-text pr-0.5 font-serif italic text-transparent">
+              <span className="bg-gradient-to-r from-[#445FA0] to-[#25365E] bg-clip-text pr-0.5 font-serif italic text-transparent">
                 {firstName}
               </span>
             </h1>
 
-            <div className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/70 py-0.5 pl-1.5 pr-2.5 shadow-sm">
+            {/* Date */}
+            <div className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#DCE3F0] bg-[#F8FAFD] py-0.5 pl-1.5 pr-2.5 shadow-sm">
               <svg
-                className="h-3.5 w-3.5 shrink-0 text-emerald-600"
+                className="h-3.5 w-3.5 shrink-0 text-[#445FA0]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -179,20 +177,21 @@ export default function Topbar({ me, onMenu }) {
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* Role Badge */}
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-200/70 bg-gradient-to-r from-emerald-50 to-teal-50 px-3.5 py-2 shadow-sm sm:flex">
+          <div className="hidden items-center gap-2 rounded-full border border-[#445FA0]/20 bg-gradient-to-r from-[#F1F4FA] to-white px-3.5 py-2 shadow-sm sm:flex">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#445FA0] opacity-40 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#445FA0]" />
             </span>
-            <span className="text-xs font-bold capitalize tracking-wide text-emerald-800">
+
+            <span className="text-xs font-bold capitalize tracking-wide text-[#25365E]">
               {me?.role || "User"}
             </span>
           </div>
 
           {/* Profile */}
-          <div className="flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white/80 py-1 pl-1 pr-1 shadow-sm transition-shadow duration-200 hover:shadow-md md:pr-4">
+          <div className="flex items-center gap-2.5 rounded-full border border-[#DCE3F0] bg-white py-1 pl-1 pr-1 shadow-sm transition-shadow duration-200 hover:shadow-md md:pr-4">
             <div className="relative">
-              <div className="rounded-full bg-gradient-to-br from-emerald-400 via-teal-500 to-emerald-600 p-[2px] shadow-sm">
+              <div className="rounded-full bg-gradient-to-br from-[#445FA0] via-[#526DAE] to-[#25365E] p-[2px] shadow-sm">
                 <div className="rounded-full bg-white p-[2px]">
                   <Avatar
                     name={me?.name || "User"}
@@ -202,16 +201,17 @@ export default function Topbar({ me, onMenu }) {
               </div>
 
               <span
-                className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"
+                className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-[#ff0007]"
                 title="Active"
               />
             </div>
 
             <div className="hidden min-w-0 md:block">
-              <p className="max-w-[130px] truncate text-xs font-bold leading-tight text-slate-800">
+              <p className="max-w-[130px] truncate text-xs font-bold leading-tight text-[#25365E]">
                 {me?.name || "User"}
               </p>
-              <p className="mt-0.5 text-[10px] font-semibold capitalize leading-tight text-emerald-600">
+
+              <p className="mt-0.5 text-[10px] font-semibold capitalize leading-tight text-[#445FA0]">
                 {me?.role || "Member"}
               </p>
             </div>
@@ -228,7 +228,7 @@ export default function Topbar({ me, onMenu }) {
             type="button"
             onClick={handleLogout}
             disabled={isLoading}
-            className="group inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white/90 px-3 text-xs font-bold text-slate-600 shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
+            className="group inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#DCE3F0] bg-white px-3 text-xs font-bold text-[#25365E] shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-[#FF0007] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:ring-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
           >
             {isLoading ? (
               <svg
@@ -247,7 +247,7 @@ export default function Topbar({ me, onMenu }) {
                 <path
                   className="opacity-75"
                   fill="currentColor"
-                  d="M21 12a9 9 0 0 0-9-9v3a6 6 0 0 1 6 6h3Z"
+                  d="M21 12a9 9 0 0 1-9-9v3a6 6 0 0 1 6 6h3Z"
                 />
               </svg>
             ) : (
@@ -273,7 +273,7 @@ export default function Topbar({ me, onMenu }) {
       </div>
 
       {/* Bottom Accent */}
-      <div className="relative h-[2px] w-full bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+      <div className="relative h-[2px] w-full bg-gradient-to-r from-transparent via-[#445FA0]/60 to-[#FF0007]/40" />
     </header>
   );
 }

@@ -1,11 +1,19 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { Playfair_Display } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { useRouter } from "next/navigation";
+import { Mail, Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { useLoginMutation } from "@/store/api/authApi";
 import { homeFor } from "@/hooks/useAuthGuard";
 import { run } from "@/lib/notify";
+
+// Body & UI font: clean executive geometric sans
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 // Heading font: normal (first line) + italic (highlighted phrase) dono styles load honge
 const serif = Playfair_Display({
@@ -57,27 +65,6 @@ const LOOP_START = +(
   0.2
 ).toFixed(2);
 
-const Icon = ({ d, className = "h-5 w-5" }) => (
-  <svg
-    viewBox="0 0 24 24"
-    className={className}
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d={d} />
-  </svg>
-);
-
-const MAIL = "M4 6h16v12H4zM4 7l8 6 8-6";
-const LOCK = "M6 11h12v9H6zM8 11V8a4 4 0 018 0v3";
-const EYE =
-  "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z";
-const EYE_OFF =
-  "M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17 17 0 01-3.2 3.8M6.6 6.7C3.7 8.5 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8";
-
 export default function LoginPage() {
   const router = useRouter();
   const [form, setForm] = useState({ email: "", password: "" });
@@ -93,10 +80,12 @@ export default function LoginPage() {
 
   // Input padding screen ki height ke hisaab se adjust hota hai
   const field =
-    "w-full rounded-xl border border-slate-200/90 bg-slate-50/80 py-[clamp(0.65rem,1.7vh,0.95rem)] pl-11 pr-4 text-[15px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100/80";
+    "w-full rounded-xl border border-slate-200/90 bg-[#F7F9FC] py-[clamp(0.65rem,1.7vh,0.95rem)] pl-11 pr-4 text-[15px] font-medium text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-[#445fa0]/45 focus:border-[#445fa0] focus:bg-white focus:ring-4 focus:ring-[#445fa0]/15";
 
   return (
-    <main className="grid min-h-dvh bg-white text-slate-800 lg:h-dvh lg:grid-cols-2 lg:overflow-hidden">
+    <main
+      className={`${sans.className} grid min-h-dvh bg-white text-slate-800 lg:h-dvh lg:grid-cols-2 lg:overflow-hidden`}
+    >
       <style>{`
         @keyframes bp-up {
           from { opacity: 0; transform: translateY(18px); }
@@ -114,7 +103,6 @@ export default function LoginPage() {
           to { transform: rotate(360deg); }
         }
 
-        
         @keyframes bp-line {
           from { transform: scaleY(0); opacity: 0; }
           12% { opacity: 1; }
@@ -224,12 +212,12 @@ export default function LoginPage() {
           0%, 30%, 100% {
             opacity: 0.3;
             transform: scale(0.85);
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            box-shadow: 0 0 0 0 rgba(255, 0, 7, 0);
           }
           7%, 18% {
             opacity: 1;
             transform: scale(1.2);
-            box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.55);
+            box-shadow: 0 0 10px 2px rgba(255, 0, 7, 0.55);
           }
           12% {
             opacity: 0.55;
@@ -240,13 +228,13 @@ export default function LoginPage() {
         /* Synchronized card highlight as the droplet lands */
         @keyframes bp-step-highlight {
           0%, 32%, 100% {
-            border-color: rgba(226, 232, 240, 0.85);
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            border-color: rgba(68, 95, 160, 0.14);
+            box-shadow: 0 2px 12px rgba(68, 95, 160, 0.05);
             transform: translateX(0);
           }
           8%, 22% {
-            border-color: rgba(16, 185, 129, 0.45);
-            box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.18);
+            border-color: rgba(255, 0, 7, 0.38);
+            box-shadow: 0 14px 30px -10px rgba(68, 95, 160, 0.22);
             transform: translateX(4px);
           }
         }
@@ -254,11 +242,11 @@ export default function LoginPage() {
         /* Synchronized badge glow */
         @keyframes bp-badge-glow {
           0%, 32%, 100% {
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.22);
+            box-shadow: 0 4px 12px rgba(68, 95, 160, 0.28);
             transform: scale(1);
           }
           8%, 22% {
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 8px 20px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 0 4px rgba(255, 0, 7, 0.2), 0 8px 20px rgba(68, 95, 160, 0.45);
             transform: scale(1.06);
           }
         }
@@ -312,15 +300,15 @@ export default function LoginPage() {
           animation: bp-draw 1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
         }
 
-        /* Italic highlight phrase: emerald → teal gradient with slow shimmer */
+        /* Italic highlight phrase: Amber Group #445fa0 → #ff0007 gradient with slow shimmer */
         .bp-gradient-text {
           background-image: linear-gradient(
             100deg,
-            #047857 0%,
-            #10b981 28%,
-            #2dd4bf 50%,
-            #10b981 72%,
-            #047857 100%
+            #2c3f6f 0%,
+            #445fa0 28%,
+            #ff0007 52%,
+            #445fa0 78%,
+            #2c3f6f 100%
           );
           background-size: 200% auto;
           -webkit-background-clip: text;
@@ -401,38 +389,129 @@ export default function LoginPage() {
       `}</style>
 
       {/* ---------- Left: product story ---------- */}
-      <section className="relative hidden min-h-0 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-10 py-[clamp(1rem,3.2vh,2.25rem)] lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:px-16">
-        <div className="bp-drift absolute -left-24 -top-24 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl" />
+      <section className="relative hidden min-h-0 overflow-hidden bg-gradient-to-br from-[#EEF2FA] via-[#F9FAFD] to-[#FFF1F2]/75 px-10 py-[clamp(1rem,3.2vh,2.25rem)] lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:px-16">
+        {/* Soft ambient brand orbs */}
+        <div className="bp-drift absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#445fa0]/18 blur-3xl" />
         <div
-          className="bp-drift absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-amber-200/50 blur-3xl"
+          className="bp-drift absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#ff0007]/12 blur-3xl"
           style={{ animationDelay: "-5s" }}
         />
+
+        {/* Subtle architectural blueprint grid */}
         <div
-          className="absolute inset-0 opacity-60"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(5,150,105,.18) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+              "linear-gradient(to right, rgba(68,95,160,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(68,95,160,0.06) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage:
+              "linear-gradient(135deg, black 0%, rgba(0,0,0,0.55) 55%, transparent 95%)",
+            WebkitMaskImage:
+              "linear-gradient(135deg, black 0%, rgba(0,0,0,0.55) 55%, transparent 95%)",
           }}
         />
 
+        {/* Precision dot matrix overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-65"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(68, 95, 160, 0.16) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
+        {/* Geometric logo-inspired triangle & diagonal swoosh backdrop */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 800"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="bp-bg-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#445fa0" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#445fa0" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id="bp-bg-red" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#ff0007" stopOpacity="0.11" />
+              <stop offset="60%" stopColor="#ff0007" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#ff0007" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M480 760 L670 300 L860 760 Z"
+            stroke="#445fa0"
+            strokeOpacity="0.12"
+            strokeWidth="1.5"
+            fill="url(#bp-bg-blue)"
+          />
+          <path
+            d="M545 730 L670 420 L795 730 Z"
+            stroke="#445fa0"
+            strokeOpacity="0.1"
+            strokeWidth="1"
+            strokeDasharray="6 6"
+          />
+
+          <path
+            d="M280 820 L830 160 L860 220 L380 820 Z"
+            fill="url(#bp-bg-red)"
+          />
+          <path
+            d="M420 0 L800 320"
+            stroke="#445fa0"
+            strokeOpacity="0.08"
+            strokeWidth="1"
+          />
+          <path
+            d="M0 640 L480 120"
+            stroke="#ff0007"
+            strokeOpacity="0.09"
+            strokeWidth="1.2"
+          />
+
+          <circle
+            cx="720"
+            cy="120"
+            r="170"
+            stroke="#445fa0"
+            strokeOpacity="0.09"
+            strokeWidth="1"
+          />
+          <circle
+            cx="720"
+            cy="120"
+            r="240"
+            stroke="#445fa0"
+            strokeOpacity="0.06"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+          />
+        </svg>
+
         {/* Brand header */}
         <div className="bp-up relative flex shrink-0 items-center gap-3.5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-100 bg-white/90 p-1.5 shadow-sm backdrop-blur">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#445fa0]/18 bg-white/95 p-1.5 shadow-[0_8px_24px_-8px_rgba(68,95,160,0.22)] backdrop-blur">
             <Image
               src="/logo.png"
               alt="Amber Group"
               width={44}
               height={44}
               priority
+              referrerPolicy="no-referrer"
               className="h-full w-full object-contain"
             />
           </div>
           <div className="leading-tight">
-            <p className="text-base font-bold tracking-tight text-slate-900">
+            <p className="text-[16px] font-bold tracking-tight text-[#25365e]">
               Amber Group India
             </p>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff0007]">
               Best Practice Portal
             </p>
           </div>
@@ -441,11 +520,11 @@ export default function LoginPage() {
         {/* Hero & Droplet Steps */}
         <div className="relative my-auto min-h-0 py-2">
           <h2
-            className={`bp-up ${serif.className} max-w-2xl text-[clamp(2rem,6.2vh,3.5rem)] leading-[1.1] tracking-tight text-slate-900`}
+            className={`bp-up ${serif.className} max-w-2xl text-[clamp(2rem,6.2vh,3.55rem)] leading-[1.08] tracking-tight`}
             style={{ animationDelay: ".1s" }}
           >
             {/* Line 1: normal (upright), refined weight */}
-            <span className="block font-semibold not-italic text-slate-800">
+            <span className="block font-semibold not-italic text-[#25365e]">
               Turn proven ideas into
             </span>
 
@@ -459,7 +538,7 @@ export default function LoginPage() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
-                className="bp-twinkle absolute -right-1 -top-1 h-5 w-5 text-amber-400 xl:-top-2 xl:h-6 xl:w-6"
+                className="bp-twinkle absolute -right-1 -top-1 h-5 w-5 text-[#ff0007] xl:-top-2 xl:h-6 xl:w-6"
                 fill="currentColor"
               >
                 <path d="M12 0c.7 6.2 5.8 11.3 12 12-6.2.7-11.3 5.8-12 12-.7-6.2-5.8-11.3-12-12C6.2 11.3 11.3 6.2 12 0z" />
@@ -474,9 +553,9 @@ export default function LoginPage() {
               >
                 <defs>
                   <linearGradient id="bp-ul" x1="0" x2="1" y1="0" y2="0">
-                    <stop offset="0" stopColor="#10b981" />
-                    <stop offset="0.7" stopColor="#14b8a6" />
-                    <stop offset="1" stopColor="#f59e0b" />
+                    <stop offset="0" stopColor="#445fa0" />
+                    <stop offset="0.62" stopColor="#445fa0" />
+                    <stop offset="1" stopColor="#ff0007" />
                   </linearGradient>
                 </defs>
                 <path
@@ -501,7 +580,7 @@ export default function LoginPage() {
           </h2>
 
           <p
-            className="bp-up mt-[clamp(0.5rem,1.8vh,1rem)] max-w-xl text-[clamp(0.85rem,2vh,1rem)] leading-relaxed text-slate-600"
+            className="bp-up mt-[clamp(0.5rem,1.8vh,1rem)] max-w-xl text-[clamp(0.875rem,2vh,1rem)] leading-relaxed text-slate-600"
             style={{ animationDelay: ".2s" }}
           >
             A single platform to capture, approve and replicate operational
@@ -516,7 +595,7 @@ export default function LoginPage() {
             {CATEGORIES.map((c) => (
               <span
                 key={c}
-                className="rounded-full border border-emerald-200/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-emerald-800 shadow-sm backdrop-blur-sm transition hover:border-emerald-300 hover:bg-white"
+                className="rounded-full border border-[#445fa0]/18 bg-white/90 px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#445fa0] shadow-sm backdrop-blur-sm transition hover:border-[#ff0007]/40 hover:text-[#ff0007]"
               >
                 {c}
               </span>
@@ -527,13 +606,13 @@ export default function LoginPage() {
           <div className="relative mt-[clamp(0.75rem,3vh,2rem)] grid max-w-2xl gap-[clamp(0.5rem,1.6vh,0.875rem)]">
             {/* Track + Falling Liquid Droplet */}
             <div className="pointer-events-none absolute inset-y-10 left-[21px] w-px">
-              <div className="bp-line h-full w-full bg-gradient-to-b from-emerald-400 via-teal-400 to-amber-300/90" />
+              <div className="bp-line h-full w-full bg-gradient-to-b from-[#445fa0] via-[#445fa0]/75 to-[#ff0007]" />
 
               {/* Animated Droplet Bead */}
               <div className="bp-droplet absolute left-1/2">
                 <div className="relative flex items-center justify-center">
-                  <span className="absolute h-5 w-5 rounded-full bg-emerald-400/35 blur-[3px]" />
-                  <span className="relative block h-3.5 w-2.5 rounded-b-full rounded-tl-full rounded-tr-full rotate-45 bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-500 shadow-[0_0_12px_rgba(16,185,129,0.8)] ring-2 ring-white/80" />
+                  <span className="absolute h-5 w-5 rounded-full bg-[#ff0007]/35 blur-[3px]" />
+                  <span className="relative block h-3.5 w-2.5 rotate-45 rounded-b-full rounded-tl-full rounded-tr-full bg-gradient-to-br from-[#ff4d52] via-[#ff0007] to-[#b80005] shadow-[0_0_12px_rgba(255,0,7,0.75)] ring-2 ring-white/90" />
                 </div>
               </div>
             </div>
@@ -550,10 +629,10 @@ export default function LoginPage() {
                   {/* Step Node with Droplet Ripple */}
                   <div className="bp-node relative z-10 flex h-11 w-11 shrink-0 items-center justify-center">
                     <span
-                      className={`bp-ripple ${syncClass} absolute inset-0 rounded-full border-2 border-emerald-400/80 bg-emerald-400/15`}
+                      className={`bp-ripple ${syncClass} absolute inset-0 rounded-full border-2 border-[#ff0007]/80 bg-[#ff0007]/15`}
                     />
                     <span
-                      className={`bp-badge-pulse ${syncClass} relative grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-emerald-500 to-teal-600 text-sm font-bold text-white shadow-md shadow-emerald-500/25`}
+                      className={`bp-badge-pulse ${syncClass} relative grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-gradient-to-br from-[#2c3f6f] to-[#445fa0] text-sm font-bold tabular-nums text-white shadow-md shadow-[#445fa0]/30`}
                     >
                       {s.no}
                     </span>
@@ -561,16 +640,16 @@ export default function LoginPage() {
 
                   {/* Step Content Card */}
                   <div
-                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-slate-200/80 bg-white/90 px-5 py-[clamp(0.4rem,1.3vh,0.75rem)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-900/5`}
+                    className={`bp-step-card ${syncClass} flex-1 rounded-2xl border border-[#445fa0]/15 bg-white/92 px-5 py-[clamp(0.4rem,1.3vh,0.75rem)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#445fa0]/40 hover:bg-white hover:shadow-lg hover:shadow-[#445fa0]/12`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[15px] font-semibold tracking-tight text-slate-900">
+                      <p className="text-[15px] font-bold tracking-tight text-[#25365e]">
                         {s.title}
                       </p>
 
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff0007]/20 bg-[#fff1f2] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d40006]">
                         <span
-                          className={`bp-blink ${syncClass} h-1.5 w-1.5 rounded-full bg-emerald-500`}
+                          className={`bp-blink ${syncClass} h-1.5 w-1.5 rounded-full bg-[#ff0007]`}
                         />
                         Step {s.no}
                       </span>
@@ -587,154 +666,210 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <div className="relative flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-emerald-900/5 pt-3">
+        <div className="relative flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#445fa0]/15 pt-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
               Implemented across
             </span>
             {PLANTS.map((p, i) => (
               <span
                 key={p}
-                className="bp-float inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 px-2.5 py-1 text-xs font-semibold text-white shadow-sm"
+                className="bp-float inline-flex items-center gap-1.5 rounded-lg bg-[#445fa0] px-2.5 py-1 text-xs font-bold tracking-wide text-white shadow-sm shadow-[#445fa0]/25"
                 style={{ animationDelay: `${i * 0.5}s` }}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#ff0007]" />
                 {p}
               </span>
             ))}
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs font-medium text-slate-500">
             © {new Date().getFullYear()} Amber Group India
           </p>
         </div>
       </section>
 
       {/* ---------- Right: sign in ---------- */}
-      <section className="relative flex min-h-dvh overflow-x-hidden overflow-y-auto bg-slate-50 p-4 sm:p-8 lg:h-dvh lg:min-h-0 lg:p-[clamp(1rem,3vh,2.5rem)]">
-        {/* Dot pattern background (centre mein saaf, kinaron par fade) */}
+      <section className="relative flex min-h-dvh overflow-x-hidden overflow-y-auto bg-[#F1F4FA] p-4 sm:p-8 lg:h-dvh lg:min-h-0 lg:p-[clamp(1rem,3vh,2.5rem)]">
+        {/* Soft corner brand aura */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(5,150,105,.28) 1.2px, transparent 1.2px)",
-            backgroundSize: "22px 22px",
-            maskImage:
-              "radial-gradient(ellipse 75% 70% at 50% 50%, black 30%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 75% 70% at 50% 50%, black 30%, transparent 100%)",
+              "radial-gradient(circle at 88% 12%, rgba(68,95,160,0.14), transparent 42%), radial-gradient(circle at 12% 90%, rgba(255,0,7,0.09), transparent 40%)",
           }}
         />
 
-        <div className="bp-drift pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl lg:hidden" />
-        <div className="bp-drift pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl lg:hidden" />
+        {/* Subtle geometric dot matrix (centre mein saaf, kinaron par fade) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(68, 95, 160, 0.22) 1.25px, transparent 1.25px)",
+            backgroundSize: "22px 22px",
+            maskImage:
+              "radial-gradient(ellipse 78% 74% at 50% 50%, black 28%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 78% 74% at 50% 50%, black 28%, transparent 100%)",
+          }}
+        />
+
+        {/* Faint diagonal architectural lines matching Amber Group motif */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 900"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <path
+            d="M-80 920 L560 -40"
+            stroke="#445fa0"
+            strokeOpacity="0.06"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M40 940 L680 -20"
+            stroke="#ff0007"
+            strokeOpacity="0.06"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M520 920 L860 520"
+            stroke="#445fa0"
+            strokeOpacity="0.07"
+            strokeWidth="1.2"
+            strokeDasharray="6 6"
+          />
+        </svg>
+
+        <div className="bp-drift pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#445fa0]/20 blur-3xl lg:hidden" />
+        <div className="bp-drift pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#ff0007]/14 blur-3xl lg:hidden" />
 
         {/* m-auto: form hamesha center me, chhoti screen par andar scroll */}
         <form
           onSubmit={handleSubmit}
-          className="bp-up relative z-10 m-auto w-full max-w-lg space-y-[clamp(1rem,2.8vh,1.75rem)] rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl shadow-emerald-900/15 ring-1 ring-emerald-900/5 sm:p-10 lg:p-[clamp(1.5rem,4.5vh,3rem)]"
+          className="bp-up relative z-10 m-auto w-full max-w-lg overflow-hidden rounded-3xl border border-[#445fa0]/15 bg-white/95 p-6 shadow-[0_26px_64px_-20px_rgba(68,95,160,0.25)] ring-1 ring-[#445fa0]/8 backdrop-blur-sm sm:p-10 lg:p-[clamp(1.5rem,4.5vh,3rem)]"
         >
-          <div>
-            <Image
-              src="/logo.png"
-              alt="Amber Group"
-              width={48}
-              height={48}
-              priority
-              className="mb-5 h-12 w-12 object-contain lg:hidden"
-            />
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">
-              Portal Access
-            </p>
-            <h1 className="mt-1.5 text-[clamp(1.5rem,3.8vh,1.875rem)] font-bold tracking-tight text-slate-900 max-lg:text-3xl">
-              Sign in to your account
-            </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-slate-500">
-              Access the Best Practice Portal with your company credentials.
-            </p>
-          </div>
+          {/* Thin top brand accent bar (#445fa0 → #ff0007) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#445fa0] via-[#445fa0] to-[#ff0007]"
+          />
 
-          <div className="space-y-[clamp(0.75rem,2vh,1rem)]">
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                Work email
-              </span>
-              <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                  <Icon d={MAIL} />
-                </span>
-                <input
-                  className={field}
-                  type="email"
-                  placeholder="name@ambergroupindia.com"
-                  required
-                  value={form.email}
-                  onChange={set("email")}
-                  autoComplete="username"
+          <div className="space-y-[clamp(1rem,2.8vh,1.75rem)]">
+            <div>
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#445fa0]/18 bg-white p-1.5 shadow-sm lg:hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Amber Group"
+                  width={44}
+                  height={44}
+                  priority
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-contain"
                 />
               </div>
-            </label>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ff0007]">
+                Portal Access
+              </p>
+              <h1 className="mt-1.5 text-[clamp(1.5rem,3.8vh,1.9rem)] font-extrabold tracking-tight text-[#25365e] max-lg:text-3xl">
+                Sign in to your account
+              </h1>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-500">
+                Access the Best Practice Portal with your company credentials.
+              </p>
+            </div>
 
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                Password
-              </span>
-              <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-                  <Icon d={LOCK} />
+            <div className="space-y-[clamp(0.75rem,2vh,1rem)]">
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#2c3f6f]">
+                  Work email
                 </span>
-                <input
-                  className={`${field} pr-12`}
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  required
-                  value={form.password}
-                  onChange={set("password")}
-                  autoComplete="current-password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                >
-                  <Icon d={showPassword ? EYE_OFF : EYE} />
-                </button>
-              </div>
-            </label>
-          </div>
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#445fa0]/65">
+                    <Mail className="h-5 w-5" strokeWidth={1.8} />
+                  </span>
+                  <input
+                    className={field}
+                    type="email"
+                    placeholder="name@ambergroupindia.com"
+                    required
+                    value={form.email}
+                    onChange={set("email")}
+                    autoComplete="username"
+                  />
+                </div>
+              </label>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-[clamp(0.75rem,2vh,1rem)] text-[15px] font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-emerald-500/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
-          >
-            {isLoading && (
-              <span className="bp-spin h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
-            )}
-            {isLoading ? "Signing in…" : "Sign in"}
-          </button>
+              <label className="block">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#2c3f6f]">
+                  Password
+                </span>
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#445fa0]/65">
+                    <Lock className="h-5 w-5" strokeWidth={1.8} />
+                  </span>
+                  <input
+                    className={`${field} pr-12`}
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    required
+                    value={form.password}
+                    onChange={set("password")}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-[#EEF2FA] hover:text-[#445fa0]"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-5 w-5" strokeWidth={1.8} />
+                    ) : (
+                      <Eye className="h-5 w-5" strokeWidth={1.8} />
+                    )}
+                  </button>
+                </div>
+              </label>
+            </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/70 bg-amber-50/90 p-3.5 text-xs leading-relaxed text-amber-900">
-            <Icon
-              d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-            />
-            <p>
-              Authorized Amber Group personnel only. Accounts are created by
-              your administrator.
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2c3f6f] via-[#445fa0] to-[#526fb6] py-[clamp(0.75rem,2vh,1rem)] text-[15px] font-bold tracking-wide text-white shadow-lg shadow-[#445fa0]/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#445fa0]/40 active:translate-y-0 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+            >
+              {isLoading && (
+                <span className="bp-spin h-4 w-4 rounded-full border-2 border-white/40 border-t-white" />
+              )}
+              {isLoading ? "Signing in…" : "Sign in"}
+            </button>
+
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#445fa0]/15 bg-[#F2F5FC] p-3.5 text-xs font-medium leading-relaxed text-[#2c3f6f]">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#ff0007]"
+                strokeWidth={2}
+              />
+              <p>
+                Authorized Amber Group personnel only. Accounts are created by
+                your administrator.
+              </p>
+            </div>
+
+            {/* Developer Credit */}
+            <p className="text-center text-[10px] font-medium tracking-wide text-slate-400">
+              Designed &amp; Developed by{" "}
+              <span className="font-bold text-[#445fa0]">
+                Arjun Singh Mehra
+              </span>
+              <span className="mx-1">·</span>
+              For Amber Group India
             </p>
           </div>
-
-          {/* Developer Credit */}
-          <p className="text-center text-[10px] font-medium tracking-wide text-slate-400">
-            Designed & Developed by{" "}
-            <span className="font-semibold text-slate-500">
-              Arjun Singh Mehra
-            </span>
-            <span className="mx-1">·</span>
-            For Amber Group India
-          </p>
         </form>
       </section>
     </main>
